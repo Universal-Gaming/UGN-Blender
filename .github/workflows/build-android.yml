@@ -29,6 +29,7 @@ jobs:
           path: |
             out/*.log
             out/*.txt
+            out/SHA256SUMS
             build/CMakeFiles/CMakeConfigureLog.yaml
           retention-days: 5
       - uses: actions/upload-artifact@v4
