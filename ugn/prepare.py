@@ -1,0 +1,111 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Apply Preview 1 to a clean pinned checkout, never to upstream main."""
+import argparse
+from pathlib import Path
+import shutil
+import subprocess
+import theme
+
+HERE = Path(__file__).resolve().parent
+ART = HERE / 'art'
+PINS = {'windows': '6dba84d904e6d8ed72ba6c96396bd0417bf821b5',
+        'android': '2ca6aa7b2800179e5e80ceff261168b274265e7a'}
+APP = 'us.universalgaming.ugnblender'
+
+
+def replace(path, old, new):
+    src = path.read_text(encoding='utf8')
+    if old not in src:
+        raise ValueError(f'Missing anchor {old!r} in {path}')
+    path.write_text(src.replace(old, new), encoding='utf8')
+
+
+def common(root):
+    wm = root / 'source/blender/windowmanager/intern'
+    splash = wm / 'wm_splash_screen.cc'
+    replace(splash, '/* Blender logo. */', '  /* UGN emblem. */')
+    replace(splash, '0.2f * dialog_width', '0.085f * dialog_width')
+    for icon in ('blender', 'blender_logo_large'):
+        shutil.copyfile(ART / 'light.svg', root / f'release/datafiles/icons_svg/{icon}.svg')
+    replace(root / 'scripts/startup/bl_ui/space_topbar.py', 'text="UGN")', 'text="UGN", icon=\'BLENDER\')')
+    menus = root / 'scripts/startup/bl_operators/wm.py'
+    replace(menus, 'label = "Blender Dark"', 'label = "UGN Cosmic"')
+    replace(menus, 'text="Support", icon=\'URL\').url = "https://www.blender.org/support/"',
+            'text="UGN Support", icon=\'URL\').url = "https://github.com/Universal-Gaming/UGN-Blender/issues"')
+    replace(menus, 'Blender is free software', 'UGN Blender is free software')
+    rc = root / 'release/windows/icons/winblender.rc'
+    replace(rc, '"Blender Foundation"', '"UGN Studios"')
+    replace(rc, ', "Blender"', ', "UGN Blender Preview 1"')
+    for name in ('winblender', 'winblenderfile'):
+        shutil.copyfile(ART / 'app.ico', rc.with_name(name + '.ico'))
+
+
+def android(root):
+    app = root / 'release/android/app'
+    main = app / 'src/main'
+    res = main / 'res'
+    replace(app / 'build.gradle', "applicationId = 'org.blender.blender'", f"applicationId = '{APP}'")
+    replace(app / 'build.gradle', 'debuggable = true', 'debuggable = false')
+    tools = root / 'build_files/cmake/platform/platform_android_gradle.cmake'
+    replace(tools, 'org.blender.blender/.BlenderActivity', APP + '/org.blender.blender.BlenderActivity')
+    for command in ('force-stop', 'clear'):
+        replace(tools, command + ' org.blender.blender', command + ' ' + APP)
+    java = main / 'java/org/blender/blender/BlenderActivity.java'
+    src = java.read_text().replace('import java.util.Collections;','')
+    java.write_text(src[:src.index('        /* Utility hook')] +
+                    '        List<String> arguments = new ArrayList<>();\n'
+                    '        Intent intent = getIntent();\n\n' +
+                    src[src.index('        /* Support opening'):])
+    replace(main / 'AndroidManifest.xml', 'android:screenOrientation="userLandscape"',
+            'android:resizeableActivity="true"')
+    replace(res / 'values/strings.xml', '>Blender<', '>UGN Blender<')
+    replace(res / 'values/colors.xml', '#181818', '#0b1025')
+    shutil.copyfile(ART / 'background.xml', res / 'values/ic_launcher_background.xml')
+    for name in ('foreground','monochrome'):
+        shutil.copyfile(ART / (name+'.xml'), res / f'drawable/ic_launcher_{name}.xml')
+    for path in res.glob('mipmap-*/ic_launcher*.webp'):
+        shutil.copyfile(ART / (path.parent.name.split('-')[1]+'.webp'), path)
+    navigation(main)
+
+
+def navigation(main):
+    java = main / 'java'
+    shutil.copyfile(HERE / 'Navigation.java', java / 'org/blender/blender/Navigation.java')
+    surface = java / 'org/libsdl/app/SDLSurface.java'
+    replace(surface, '    // Touch events', '''    private final org.blender.blender.Navigation navigation = new org.blender.blender.Navigation();
+
+    // Touch events''')
+    anchor = 'public boolean onTouch(View v, MotionEvent event) {'
+    replace(surface, anchor, anchor + '\n        if (navigation.handle(v, event)) return true;')
+    replace(surface, 'void handlePause() {', 'void handlePause() {\n        navigation.release();')
+
+
+def prepare(platform, root):
+    head = subprocess.check_output(['git','rev-parse','HEAD'], cwd=root, text=True).strip()
+    if head != PINS[platform]:
+        raise ValueError(f'Unexpected upstream revision {head}')
+    subprocess.run(['git','apply', HERE / 'menu.patch'], cwd=root, check=True)
+    wm = root / 'source/blender/windowmanager/intern'
+    win = wm / 'wm_window.cc'
+    replace(win, 'StringRef("Blender")', 'StringRef("UGN Blender")')
+    replace(win, 'StringRef(" — Blender ")', 'StringRef(" — UGN Blender ")')
+    splash = wm / 'wm_splash_screen.cc'
+    credits = (HERE.parent / splash.relative_to(root)).read_text(encoding='utf8')
+    credits = credits[credits.index('  uiItemL_ex(&col, IFACE_("UGN Blender"'):]
+    replace(splash, '  uiItemL_ex(&col, IFACE_("Blender"), ICON_NONE, true, false);',
+            credits.split('\n\n')[0])
+    replace(splash, 'About Blender', 'About UGN Blender')
+    replace(splash, 'information about Blender', 'information about UGN Blender')
+    shutil.copyfile(ART / 'splash.png', root / 'release/datafiles/splash.png')
+    common(root)
+    theme.apply(root)
+    if platform == 'android':
+        android(root)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('platform', choices=PINS)
+    parser.add_argument('checkout', type=Path)
+    args = parser.parse_args()
+    prepare(args.platform, args.checkout.resolve())

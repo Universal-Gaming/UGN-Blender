@@ -582,6 +582,29 @@ static ui::Block *wm_block_about_create(bContext *C, ARegion *region, void * /*a
                                         0,
                                         style);
 
+  /* UGN emblem. */
+#ifndef WITH_HEADLESS
+  constexpr bool show_color = false;
+  const float size = 0.085f * dialog_width;
+
+  ImBuf *ibuf = ui::svg_icon_bitmap(ICON_BLENDER_LOGO_LARGE, size, show_color);
+
+  if (ibuf) {
+    const bTheme *btheme = ui::theme::theme_get();
+    const uchar *color = btheme->tui.wcol_menu_back.text_sel;
+
+    /* The top margin. */
+    layout.row(false).separator(0.2f);
+
+    /* The logo image. */
+    layout.row(false).alignment_set(ui::LayoutAlign::Left);
+    uiDefButImage(block, ibuf, 0, U.widget_unit, ibuf->x, ibuf->y, show_color ? nullptr : color);
+
+    /* Padding below the logo. */
+    layout.row(false).separator(2.7f);
+  }
+#endif /* !WITH_HEADLESS */
+
   ui::Layout &col = layout.column(true);
 
   uiItemL_ex(&col, IFACE_("UGN Blender"), ICON_NONE, true, false);
