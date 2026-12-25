@@ -14,7 +14,7 @@ const downloads = `<section id="download"><div class="row title"><h2>Preview 1 d
 <div class="grid">${platforms.map(([name,cpu,type,],i)=>`<section class="panel" id="${name}">
 <div class="row"><svg width="42" height="42" viewBox="0 0 24 24" fill="currentColor">${platforms[i][4]}</svg>
 <div><h3>${name}</h3><small>${cpu} &nbsp;·&nbsp; ${type}</small></div>
-<div class="action"><button class="btn" disabled>${arrow} Download ${type}</button></div></div>
+<div class="action">${link(docs+'PREVIEW-1-STATUS.md','Build status →','btn')}</div></div>
 <div class="row info"><span>Downloads: <b>—</b></span><span class="state">Checking GitHub…</span></div></section>`).join('')}</div>
 <p id="notice" role="status">Checking public releases…</p></section>`;
 const grid = items => '<div class="grid">'+items.map(([title,body])=>`<section class="panel"><h3>${title}</h3><p>${body}</p></section>`).join('')+'</div>';
@@ -28,7 +28,30 @@ const pages = {
 };
 const prefix = 'UGN-Blender-Preview-1-';
 const portable = prefix+'Windows-x64-Portable.zip';
+// The owner opens a private link. Never accept an arbitrary download host.
+// The preview service authenticates downloads. Its address stays out of the repository.
+let ownerOrigin;
+async function privateDownloads(notice){
+ const match=location.hash.match(/^#download~([a-f0-9]{32})$/);
+ if(match && globalThis.crypto?.subtle){
+  const origin='https://'+match[1]+'--3000--preview.chatgpt.site';
+  const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(origin));
+  const fingerprint=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
+  if(!notice.isConnected)return true;
+  if(fingerprint==='e8fd1a13fb500b6f687dacc0c421509611e53d8ae275e623b43cd29f13fc9ad6')ownerOrigin=origin;
+ }
+ if(!ownerOrigin)return false;
+ const file=(name,title,style='')=>link(ownerOrigin+'/'+name,title,style);
+ $('#download .title span').textContent='Private owner testing';
+ $('#Android .action').innerHTML=file(prefix+platforms[1][3],arrow+' Download APK','btn primary');
+ $('#Android .info').innerHTML='ARM64 · 285 MB '+file('UGN-Android-Test.zip','ZIP fallback')+' '+file('SHA256SUMS','SHA-256');
+ $('#Windows .action').innerHTML=file('UGN-Blender/#download','Check installer →','btn');
+ $('#Windows .info').innerHTML='Private Windows build '+link(gh+'/actions/runs/51773389001','Build log →');
+ notice.innerHTML='Sign in with the preview owner account to download test files. '+file('OWNER-TEST.md','Test instructions')+' · '+file('UGN-Preview-1-Android-source.tar.gz','Android source snapshot');
+ return true;
+}
 let pending;
+let lastCheck=0;
 async function releases(){
  const result=[];
  for(let page=1;;page++){
@@ -42,7 +65,12 @@ async function releases(){
 async function updateDownloads(){
  const notice=$('#notice');
  try{
-  const list=await (pending??=releases());
+  if(await privateDownloads(notice))return;
+  if(!pending || Date.now()-lastCheck>60000){
+   pending=releases();
+   lastCheck=Date.now();
+  }
+  const list=await pending;
   if(!notice.isConnected)return;
   let total=0, available=false;
   for(const [name,,,suffix] of platforms){
@@ -66,18 +94,23 @@ async function updateDownloads(){
      btn.textContent='Download '+a.name.split('.').pop().toUpperCase();
      action.append(btn);
     }
-    panel.querySelector('.state').innerHTML=link(sums.browser_download_url,'SHA-256');
+    const checksum=document.createElement('a');
+    checksum.href=sums.browser_download_url;
+    checksum.textContent='SHA-256';
+    panel.querySelector('.state').replaceChildren(checksum);
    }
-   if(!active) panel.querySelector('.state').textContent='Internal testing';
+   if(!active) panel.querySelector('.state').textContent='No public build yet';
    panel.querySelector('b').textContent=count.toLocaleString();
    total+=count;
   }
   $('#total').textContent=total.toLocaleString();
-  notice.innerHTML=(available?'Verify the SHA-256 checksum before installing.':'Public downloads will open after testing and licensing review.')+' '+link(gh+'/releases','GitHub Releases →');
+  notice.innerHTML=available?'Verify the SHA-256 checksum before installing. '+link(gh+'/releases','Release notes →'):
+    'Windows and Android builds are currently private. Public packages are awaiting licensing review. '+link('#licensing','Licensing details →');
  }catch{
   pending=null;
   if(!notice.isConnected)return;
   document.querySelectorAll('.state').forEach(s=>s.textContent='Status unavailable');
+  document.querySelectorAll('.action').forEach(el=>el.innerHTML=link(gh+'/releases','Check releases →','btn'));
   notice.innerHTML='Could not load download totals. '+link(gh+'/releases','Check GitHub Releases →');
  }
 }
@@ -87,7 +120,7 @@ function showVisits(){
  if(target && badge.naturalWidth) target.replaceChildren(badge);
 }
 function route(){
- const k=location.hash.slice(1)||'home', wk=k==='wiki'||k.startsWith('wiki-');
+ const k=location.hash.startsWith('#download~')?'download':location.hash.slice(1)||'home', wk=k==='wiki'||k.startsWith('wiki-');
  const page=k==='download'?'home':k;
  if(wk) wiki(k);
  else $('#main').innerHTML=Object.hasOwn(pages,page)?pages[page]():'<h1>Page not found</h1>'+link('#home','Return home');
