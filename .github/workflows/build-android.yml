@@ -1,0 +1,41 @@
+name: Preview android
+on:
+  workflow_dispatch:
+  push:
+    branches: [development/ugn-rebrand]
+permissions:
+  contents: read
+jobs:
+  native:
+    if: github.ref == 'refs/heads/development/ugn-rebrand' && vars.UGN_ANDROID_ENABLED == 'true'
+    runs-on: [self-hosted, Linux, X64, ugn-android]
+    timeout-minutes: 1440
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/wrapper/dists
+            ~/.gradle/caches/modules-2
+          key: gradle-9.4.1-agp-9.2.0
+        if: runner.os == 'Linux'
+      - run: bash ugn/android.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-diagnostics-${{ github.sha }}
+          path: |
+            out/*.log
+            out/*.txt
+            build/CMakeFiles/CMakeConfigureLog.yaml
+          retention-days: 5
+      - uses: actions/upload-artifact@v4
+        if: success() && vars.UGN_DISTRIBUTION_CLEARED == 'true'
+        with:
+          name: android-${{ github.sha }}
+          path: out/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 5

@@ -1,0 +1,21 @@
+name: Preview source checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [development/ugn-rebrand]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 ugn/validate.py
+      - run: bash -n ugn/android.sh
+      - shell: pwsh
+        run: |
+          $errors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile("$PWD/ugn/windows.ps1", [ref]$null, [ref]$errors)
+          if ($errors) { throw $errors }
