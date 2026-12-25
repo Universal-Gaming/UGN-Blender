@@ -7,20 +7,13 @@ permissions:
   contents: read
 jobs:
   native:
-    if: github.ref == 'refs/heads/development/ugn-rebrand' && vars.UGN_WINDOWS_ENABLED == 'true'
-    runs-on: [self-hosted, Windows, X64, ugn-windows]
-    timeout-minutes: 1440
+    if: github.ref == 'refs/heads/development/ugn-rebrand' && (github.event_name == 'workflow_dispatch' || vars.UGN_WINDOWS_ENABLED == 'true' || contains(github.event.head_commit.message, '[build windows]'))
+    runs-on: ${{ vars.UGN_WINDOWS_ENABLED == 'true' && 'ugn-windows' || 'windows-2022' }}
+    timeout-minutes: ${{ vars.UGN_WINDOWS_ENABLED == 'true' && 1440 || 360 }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/cache@v4
-        with:
-          path: |
-            ~/.gradle/wrapper/dists
-            ~/.gradle/caches/modules-2
-          key: gradle-9.4.1-agp-9.2.0
-        if: runner.os == 'Linux'
       - run: pwsh -NoProfile -File ugn/windows.ps1
       - uses: actions/upload-artifact@v4
         if: always()
@@ -40,6 +33,7 @@ jobs:
           if-no-files-found: error
           retention-days: 5
   inventory:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: windows-2022
     timeout-minutes: 8
     steps:
