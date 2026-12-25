@@ -1,11 +1,11 @@
 # Preview 1 engineering status
 
-**Development only. No verified downloads or release approval.**
+**Internal testing only. Android package checks passed. No device or release approval.**
 
 | Target | Evidence | Open gates |
 | --- | --- | --- |
 | Windows x64 | Prepared upstream 5.3.1 locally. [Hosted inventory](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51718591449) found VS 2022 and available disk. [First native job](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51718728153) for 16a53bed stopped at menu patch parsing after dependency checkout. Replaced the patch with edits tested on LF and CRLF on both pinned trees. [Retry for ee5a7696](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51719900567) built blender.exe, passed the background smoke script and packaged the installer and portable ZIP. Only diagnostics were retained. | Private binary retention, checksum verification, GPU review, interactive and installation checks on Windows 10/11 |
-| Android ARM64 | Pinned source and both library trees fetched. Release CMake generated 7,803 Ninja steps. AArch64 object code confirmed with file. Gradle release Java compilation, SDK 36 AAPT2 resource compilation and linking succeeded. | Native link, full Gradle stage, signature and device checks |
+| Android ARM64 | Revision 6a9fec11 linked and installed the editor and assembled a test-signed APK. Static package checks passed. | Physical installation, Vulkan initialization, gestures, lifecycle, save/reopen and device compatibility |
 | Shared | [Source checks](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51718728141) passed. C++ factory color test passed against all three headers. | Visual review and real cross-platform project transfer |
 
 The Linux 4.3.2 Blender installation passed the separate smoke script after disabling test denoising because the installed build lacks OpenImageDenoise. It saved and reopened the edited cube, exported OBJ and rendered a 64 × 64 Cycles CPU image. This exercises the harness only.
@@ -22,4 +22,6 @@ The Android retry reached GHOST_ContextVK.cc but NDK r28c headers lacked dynamic
 
 The Vulkan retry passed GHOST and stopped in paint_image_3d.cc. NDK r28c libc++ lacks std::atomic_ref. The Android preparation step now uses Blender's existing sequentially consistent uint32 load/store helpers for the undo tile mask. The isolated translation unit compiled as AArch64. Test multithreaded texture painting across tile boundaries and undo/redo on device before acceptance.
 
-Android completed the native Release link and install after selecting the ARM64 libc++ shared runtime matching the pinned prebuilt dependencies. The original r28c runtime lacked std::__ndk1::__hash_memory. The installed libblender.so is AArch64 for Android API 29. APK validation and on-device testing are separate gates.
+Android completed the native Release link and install after selecting the ARM64 libc++ shared runtime matching the pinned prebuilt dependencies. The original r28c runtime lacked std::__ndk1::__hash_memory. The installed libblender.so is AArch64 for Android API 29. Gradle assembleRelease succeeded. SDK 36 apksigner verified the debug certificate and v2 signature. AAPT2 confirmed us.universalgaming.ugnblender, API 29 minimum, API 36 target and arm64-v8a. ZIP integrity and 16 KiB alignment checks passed. All 43 packaged native libraries and the UGN theme matched staging. The staged libraries had no missing direct dependencies against the bundled files and Android 29 system library list, no undersized LOAD segment alignment and no unmatched strong __ndk1 imports. Runtime compatibility remains untested. ADB listed no connected device.
+
+Internal test APK SHA-256 is `81a9213eb39f4d61fb6b2ea4ec811ce502293563fd7e18d52d931e9fba68343b`. This identifies this build only. Its source revision is 6a9fec1125b8897cbda1bf4e90c33ca4a5d909c5. The subsequent validation script change uses AAPT2 after legacy aapt failed to locate its host libc++. The APK was unchanged.

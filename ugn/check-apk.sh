@@ -7,7 +7,7 @@ mkdir -p "$out"
 tools="${ANDROID_HOME:?Set the Android SDK root}/build-tools/36.0.0"
 apk="$build/gradle/app/build/outputs/apk/release/app-release.apk"
 "$tools/apksigner" verify --verbose --print-certs "$apk"
-"$tools/aapt" dump badging "$apk" >"$out"/badging.txt
+"$tools/aapt2" dump badging "$apk" >"$out"/badging.txt
 grep -F "package: name='us.universalgaming.ugnblender'" "$out"/badging.txt
 grep -F "native-code: 'arm64-v8a'" "$out"/badging.txt
 unzip -tq "$apk"
