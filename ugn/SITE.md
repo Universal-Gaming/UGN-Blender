@@ -6,10 +6,6 @@ Serve locally with `python -m http.server 8080 --directory site --bind 127.0.0.1
 
 Downloads use public GitHub Releases only. Keep private test files out of this tree. Publish packages only after satisfying UGN-RELEASE-STANDARDS.md. The page expects the exact Preview 1 package names and an uploaded SHA256SUMS in the same release. It counts matching package downloads across public releases, including the portable ZIP in Windows totals. It does not verify package contents or replace release checks.
 
-Publish only the site subtree with GitHub Pages set to gh-pages at the root. From a clean development checkout, after reviewing and pushing changes, run the following. Stop on a non-fast-forward and reconcile other edits.
+GitHub Pages publishes the root of main. The original Blender revision is tagged upstream-blender-5087d6fa. The gh-pages branch is a historical snapshot. For site updates, copy only the reviewed public files from site/ to the main root in a separate worktree. Omit .nojekyll so the main _config.yml excludes the Blender source directories. Check for filename prefix collisions with Jekyll exclusions. In particular, use viewport.css because tools.css matches the tools directory exclusion.
 
-    git fetch origin refs/heads/gh-pages:refs/remotes/origin/gh-pages
-    git diff --stat origin/gh-pages HEAD:site
-    # Review the diff before proceeding. Only publish the intended site changes.
-    publish=$(git commit-tree HEAD:site -p origin/gh-pages -m "Publish site from $(git rev-parse HEAD)")
-    git push origin "$publish:refs/heads/gh-pages"
+Review the site-only diff, preserve unrelated changes and push without force. Wait for the Pages deployment to succeed, then verify https://universal-gaming.github.io/UGN-Blender/ and all referenced assets on mobile and desktop.
