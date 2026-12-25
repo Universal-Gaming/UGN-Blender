@@ -33,6 +33,25 @@ jobs:
           compression-level: 0
           if-no-files-found: error
           retention-days: 5
+      - name: Encrypt owner installer for private testing
+        if: success() && contains(github.event.head_commit.message, '[owner installer]')
+        shell: pwsh
+        run: |
+          $openssl = Join-Path $env:ProgramFiles 'Git/usr/bin/openssl.exe'
+          $installer = 'out/UGN-Blender-Preview-1-Windows-x64-Setup.exe'
+          if (!(Test-Path $installer) -or (Get-Item $installer).Length -gt 380MB) {
+            throw 'Missing installer or private transfer size budget exceeded'
+          }
+          & $openssl cms -encrypt -binary -aes256 -in $installer -outform DER -out owner.cms ugn/owner-transfer.crt
+          if ($LASTEXITCODE -ne 0) { throw 'Owner package encryption failed' }
+      - uses: actions/upload-artifact@v4
+        if: success() && contains(github.event.head_commit.message, '[owner installer]')
+        with:
+          name: encrypted-owner-installer-${{ github.sha }}
+          path: owner.cms
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
   inventory:
     if: github.event_name == 'workflow_dispatch'
     runs-on: windows-2022
