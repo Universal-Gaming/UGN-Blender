@@ -22,3 +22,5 @@ The Gradle project alone cannot build the editor. The stage target populates it 
 For CI provision an isolated ephemeral Linux X64 runner with label ugn-android, 16 CPU threads, 64 GiB RAM and 120 GiB free SSD as a planning budget. Set UGN_ANDROID_ENABLED=true to enable native development pushes and dispatch. Local work used four CPUs and 16 GiB RAM. A hosted six-hour window is unlikely to cover a cold build at the rate observed here.
 
 After a successful incremental gradle_assemble run, use bash ugn/check-apk.sh build out to revalidate and copy the signed result. Preserve the source revision manifest with that output.
+
+Pass an explicit install prefix even on retry. An earlier failed configure cached /usr/local. Confirm the generated platform_android_stage.cmake command references the build/bin/5.3 runtime and SDK/ndk/28.2.13676358. Staging calculates sdk.dir from two parent directories of the NDK path. A standalone NDK outside the SDK can configure but generate an invalid local.properties.
