@@ -2,7 +2,10 @@
 
 **UGN Model Engine Preview 1 is in private testing.**
 
-Both targets use UGN revision 461c99e2b1f4ac1a1eb69c8b68147a3ed80f74bf. [Windows build and package results](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51790585784) must be verified before handoff. The locally rebuilt Android package has the UGN Model Engine label, retains the prior test certificate and passed v2 signature, ZIP, ABI, license asset and ELF checks. The 43 staged ARM64 libraries passed dependency and 16 KiB load alignment checks. A phone test of this new build is still needed.
+Both targets use UGN revision 461c99e2b1f4ac1a1eb69c8b68147a3ed80f74bf. [Windows build and package results](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51790585784) passed native compilation, background mesh, material, project, OBJ export and Cycles tests. The retrieved installer matches the CI checksum and revision. Interactive Windows installation and GPU testing remain open.
+
+Windows installer SHA-256 is `cb29df81caee6dce79010aec293ff19593c5fcd221ce9524ad30a9d049f5c3b0`.
+The locally rebuilt Android package has the UGN Model Engine label, retains the prior test certificate and passed v2 signature, ZIP, ABI, license asset and ELF checks. The 43 staged ARM64 libraries passed dependency and 16 KiB load alignment checks. A phone test of this new build is still needed.
 
 Android APK SHA-256 is `06880bfaae7080e0c9df52bb8d3eefd027bbe58096cf09eb95cf52f8c9568b2f`.
 
