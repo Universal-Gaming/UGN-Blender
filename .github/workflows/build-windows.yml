@@ -39,3 +39,15 @@ jobs:
           compression-level: 0
           if-no-files-found: error
           retention-days: 5
+  inventory:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - name: Inspect the standard Windows x64 build environment
+        shell: pwsh
+        run: |
+          Get-PSDrive -PSProvider FileSystem | Format-Table Name,Free
+          Get-CimInstance Win32_ComputerSystem | Format-Table NumberOfLogicalProcessors,TotalPhysicalMemory
+          Get-Command git,cmake,python,7z,iscc,nvcc,hipcc,icx -ErrorAction SilentlyContinue | Format-Table Name,Version
+          & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationVersion
+          cmake --version
