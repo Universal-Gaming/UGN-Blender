@@ -3,7 +3,7 @@
 [hidden]{display:none!important}
 body{margin:0;color:var(--t);background:#0b1025;font:16px/1.62 Inter,"Segoe UI",system-ui,sans-serif}
 .wrap{width:min(88%,1160px);margin:auto}
-.row,.brand,.btn,.source,nav,.label,.action{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.row,.brand,.btn,nav,.label,.action{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 a{color:var(--a);text-decoration:none}
 a:hover,nav a:hover{color:white;text-decoration:underline}
 :focus-visible{outline:3px solid var(--a);outline-offset:4px}
@@ -11,12 +11,11 @@ header,footer{background:#090e20;border-bottom:1px solid var(--l)}
 header .row{min-height:82px;justify-content:space-between}
 .brand{gap:10px;color:white;font-size:22px;letter-spacing:-.045em;font-weight:750}
 nav{gap:30px}
-nav a,.source,footer a{font-size:15px;color:var(--m);font-weight:550}
+nav a{font-size:15px;color:var(--m);font-weight:550}
 nav a[aria-current]{color:var(--a);position:relative}
 nav a[aria-current]:after{content:"";position:absolute;inset:auto 0 -10px;height:2px;background:var(--a)}
-.source,.btn{gap:10px;background:#1a2340;border:1px solid #414e73;color:white;font-weight:600;border-radius:9px;padding:12px 21px;justify-content:center}
-.source{padding:8px 15px;background:transparent;font-size:14px}
-.btn:hover,.source:hover{background:#2e3b62;text-decoration:none}
+.btn{gap:10px;background:#1a2340;border:1px solid #414e73;color:white;font-weight:600;border-radius:9px;padding:12px 21px;justify-content:center}
+.btn:hover{background:#2e3b62;text-decoration:none}
 .primary{background:linear-gradient(105deg,#6741ce,#8050e4);border-color:#996aff;box-shadow:0 5px 28px #562dd240}
 .primary:hover{background:#794eef}
 main{min-height:72vh;padding:52px 0 70px}
@@ -52,9 +51,7 @@ button.btn{font:600 14px/1.6 system-ui;padding:11px 16px;color:#c5cde4;backgroun
 #notice{font-size:14px;max-width:none}
 #notice a{margin-left:5px}
 .more{border-top:1px solid var(--l);padding-top:40px;margin-top:46px}
-footer{border-top:1px solid var(--l);padding:28px 0;font-size:13px}
-footer .brand{margin-right:auto;font-size:18px}
-footer p{max-width:none;margin:18px 0 0}
+footer{text-align:center;color:var(--m);border-top:1px solid var(--l);padding:28px 0;font-size:13px}
 #visits img{display:block}
 article h2,main>h2{margin-top:30px}
 .wiki h1{font-size:38px}
@@ -84,9 +81,8 @@ iframe{height:735px}
 #download .grid .action{width:auto}
 }
 @media(max-width:480px){
-nav a,.source,.btn{font-size:14px}
+nav a,.btn{font-size:14px}
 .brand{font-size:19px;gap:6px}
-.source{font-size:12px;padding:7px;gap:5px}
 .btn,button.btn{padding:11px 12px;gap:6px}
 .row{gap:10px}
 .hero p{font-size:16px}

@@ -23,7 +23,7 @@ const pages = {
  features:()=>'<h1>Features</h1><p>These tools come from Blender. Availability and performance in Preview 1 vary by platform.</p>'+grid(F)+link('#demo','Try the viewport exercise →','btn'),
  demo:()=>`<h1>Viewport exercise</h1><p>This browser demo runs in memory and cannot save BLEND files. Drag to orbit, scroll or pinch to zoom, and tap an object to select it. Choose Move, Rotate or Scale and drag to transform.</p><iframe title="Interactive 3D exercise" src="demo.html"></iframe>`,
  roadmap:()=>`<h1>Roadmap</h1>${grid([['Windows x64','The native editor passed a background render and project save test. Interactive installer and GPU testing remain.'],['Android ARM64','The test APK reached Quick Setup on a phone. Gesture, project and foldable display tests remain.'],['Preview 1','Test project exchange between platforms, check packages and complete licensing and naming reviews.'],['Future tools','Explore Minecraft models, Bedrock geometry and game asset workflows for Godot and Unreal Engine.']])}${link(docs+'PREVIEW-1-STATUS.md','Engineering status →')}`,
- about:()=>`<h1>About UGN Studios</h1><p>UGN Studios develops games, creative software and tools for developers. UGN Blender brings the Blender workflow to desktop and mobile with the UGN Cosmic theme.</p><div class="row">${link('https://universal-gaming.github.io/UGN-Links/','UGN Studios projects →','btn')}${link(gh+'/issues','Report an issue →','btn')}${link('#licensing','Licensing')}</div><h2>Site statistics</h2><p>The visitor badge requests an image from hits.sh once per site load, including repeat visits. The service receives your network address. Switching wiki pages does not add a visit. Download counts come from public GitHub Release assets and include repeat downloads.</p>`,
+ about:()=>`<h1>About UGN Studios</h1><p>UGN Studios develops games, creative software and tools for developers. UGN Blender brings the Blender workflow to desktop and mobile with the UGN Cosmic theme.</p><div class="row">${link('https://universal-gaming.github.io/UGN-Links/','UGN Studios projects →','btn')}${link(gh+'/issues','Report an issue →','btn')}${link('#licensing','Licensing')}</div><h2>Site statistics</h2><span id="visits" title="Page loads including repeat visits">Visitors: —</span><p>The visitor badge requests an image from hits.sh once per site load, including repeat visits. The service receives your network address. Switching wiki pages does not add a visit. Download counts come from public GitHub Release assets and include repeat downloads.</p>`,
  licensing:()=>`<h1>Licensing</h1><p>Blender is copyright Blender Authors and contributors. Blender as distributed is licensed under the GNU GPL version 3 or later. Individual components retain their own licenses. UGN branding does not restrict GPL rights.</p><p>UGN Blender is a working name. Trademark review is pending. This independent project is developed by UGN Studios.</p><p>${link(docs+'THIRD-PARTY-NOTICES.md','Attribution and source obligations')} · ${link('https://www.blender.org/','Blender')} · ${link('https://threejs.org/','Three.js (MIT) for the demo')}</p>`
 };
 const prefix = 'UGN-Blender-Preview-1-';
@@ -81,21 +81,26 @@ async function updateDownloads(){
   notice.innerHTML='Could not load download totals. '+link(gh+'/releases','Check GitHub Releases →');
  }
 }
+const badge=new Image();
+function showVisits(){
+ const target=$('#visits');
+ if(target && badge.naturalWidth) target.replaceChildren(badge);
+}
 function route(){
  const k=location.hash.slice(1)||'home', wk=k==='wiki'||k.startsWith('wiki-');
  const page=k==='download'?'home':k;
  if(wk) wiki(k);
  else $('#main').innerHTML=Object.hasOwn(pages,page)?pages[page]():'<h1>Page not found</h1>'+link('#home','Return home');
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(wk?'wiki':page)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ showVisits();
  if($('#notice'))updateDownloads();
  if(k==='download')$('#download').scrollIntoView();else scrollTo(0,0);
 }
 addEventListener('hashchange',route);
 route();
 if(location.hostname==='universal-gaming.github.io'){
- const badge=new Image();
  badge.alt='Visitors: —';
- badge.onload=()=>$('#visits').replaceChildren(badge);
+ badge.onload=showVisits;
  badge.referrerPolicy='no-referrer';
  badge.src='https://hits.sh/universal-gaming.github.io/UGN-Blender.svg?view=total&style=flat-square&label=Visitors%3A&color=623db6&labelColor=2d3858';
 }
