@@ -13,6 +13,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 ugn/validate.py
+      - run: python3 ugn/test_theme.py
       - run: bash -n ugn/android.sh
       - shell: pwsh
         run: |

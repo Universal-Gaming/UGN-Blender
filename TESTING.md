@@ -1,0 +1,12 @@
+# Preview test protocol
+
+Record UGN and platform SHAs, compiler versions, hardware, OS, graphics driver, settings, logs and output hashes for each run. Run python3 ugn/validate.py before native jobs.
+
+* The Windows script checks PE metadata and runs ugn/smoke.py with --ugn to inspect the factory accent, splash preference and screen data. It deforms a cube, assigns a material, saves and reopens a real BLEND, checks geometry and material, exports OBJ and renders a small Cycles CPU frame without denoising. A background smoke pass cannot verify painted UI or a visible splash.
+* Android packaging validates the APK signature, manifest ID, native ABI, ZIP integrity and AArch64 library. ANDROID_SERIAL enables an ADB install, launch, screenshot, background and resume check. A surviving process alone cannot establish editor initialization.
+* On Windows 10 and 11 test the installer, Start Menu, optional desktop shortcut, Open With, portable isolation, uninstall and recovery after a forced quit. Verify title, About, splash, menu links, theme switching, Python/add-ons and BLEND compatibility. Compare EEVEE, Cycles CPU and supported GPU devices on the 16 GB RTX 4050 laptop.
+* On physical Android devices verify Vulkan initialization and the unsupported GPU error path. Test finger selection, two-finger orbit, pinch zoom, three-finger pan, mouse, keyboard, stylus, menu scaling and cancellation mid-gesture. Rotate and fold a Galaxy Z Fold during editing and while backgrounded. Inspect logcat for surface loss, memory pressure or a second editor instance.
+* Use copies of the generated roundtrip.blend and a rigged project with packed textures. Open on Android, edit vertices and animation, save under a new name, transfer back, reopen and compare coordinates, materials, modifiers, frames and rendering. Test document-provider access and export separately. Never overwrite the only original.
+* Run three cold and warm launches, a dense scene orbit, repeated load/close cycles and a sustained 20-minute render. Record startup duration, peak RAM/VRAM, frame times, thermal throttling and retained memory against the same upstream revision. No performance figures have been certified.
+
+Use python3 ugn/test_theme.py PATH_TO_PREPARED_TREE on Linux to compile and run the generated factory assignments against that revision's DNA header. For interactive Windows validation, set UGN_INTERACTIVE_TEST=1 on a logged-in graphics-capable runner. Inspect out/splash.png for actual branding and clipping even if the editor closes successfully.

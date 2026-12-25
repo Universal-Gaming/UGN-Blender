@@ -1,0 +1,15 @@
+# Preview 1 engineering status
+
+**Development only. No verified downloads or release approval.**
+
+| Target | Evidence | Open gates |
+| --- | --- | --- |
+| Windows x64 | Prepared upstream 5.3.1 locally. [Hosted inventory](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51718591449) found VS 2022 and available disk. [Native job](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51718728153) started for 16a53bed. | Successful build, GPU feature review, smoke tests, signed-off packaging and Windows 10/11 device checks |
+| Android ARM64 | Pinned source and both library trees fetched. Release CMake generated 7,803 Ninja steps. AArch64 object code confirmed with file. Direct JDK 21 module compilation and SDK 36 AAPT2 resource compilation and linking succeeded. | Native link, full Gradle stage, signature and device checks |
+| Shared | [Source checks](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51718728141) passed. C++ factory color test passed against all three headers. | Visual review and real cross-platform project transfer |
+
+The Linux 4.3.2 Blender installation passed the separate smoke script after disabling test denoising because the installed build lacks OpenImageDenoise. It saved and reopened the edited cube, exported OBJ and rendered a 64 × 64 Cycles CPU image. This exercises the harness only.
+
+Android setup required an SDK-visible NDK directory for nested CMake probes, Linux host libraries and TEST_PYTHON_EXE. The Gradle help task succeeded through the configured proxy. The installed runtime lacked the javac executable. A standalone JDK then failed to resolve AAPT2 with its default trust store. Keep TLS checks enabled and use the managed system trust store.
+
+See [known issues](KNOWN-ISSUES.md), [build inputs](UPSTREAM.md) and [test gates](TESTING.md). Read the actual native job results and compiler logs before treating a revision as usable.

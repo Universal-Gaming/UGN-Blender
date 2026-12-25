@@ -17,6 +17,16 @@ try {
     git -C upstream submodule status >> install/UGN-REVISION.txt
     Copy-Item install/UGN-REVISION.txt out
     ./install/blender.exe -b --factory-startup --python-exit-code 1 -P ugn/smoke.py -- out --ugn
+    if ($env:UGN_INTERACTIVE_TEST -eq '1') {
+        $ui = Start-Process ./install/blender.exe -ArgumentList '--factory-startup --python-exit-code 1 -P ugn/ui_smoke.py -- out' -PassThru
+        if (-not $ui.WaitForExit(120000)) {
+            $ui.Kill()
+            throw 'Editor failed to close within two minutes'
+        }
+        if ($ui.ExitCode -ne 0 -or !(Test-Path out/interface.ok)) {
+            throw 'Interactive viewport test failed'
+        }
+    }
     iscc ugn/setup.iss
     New-Item -ItemType Directory install/portable | Out-Null
     7z a -tzip out/UGN-Blender-Preview-1-Windows-x64-Portable.zip ./install/*

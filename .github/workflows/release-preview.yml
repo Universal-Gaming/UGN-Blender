@@ -1,0 +1,58 @@
+name: Verify Preview 1 candidates
+on:
+  workflow_dispatch:
+    inputs:
+      windows_run:
+        description: Successful Windows run ID from this revision
+        type: string
+        required: true
+      android_run:
+        description: Successful Android run ID from this revision
+        type: string
+        required: true
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/development/ugn-rebrand' && vars.UGN_DISTRIBUTION_CLEARED == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check run identities
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WINDOWS: ${{ inputs.windows_run }}
+          ANDROID: ${{ inputs.android_run }}
+        run: |
+          for platform in windows android; do
+            key=${platform^^}
+            id=${!key}
+            [[ "$id" =~ ^[0-9]+$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" |
+              jq -e --arg sha "$GITHUB_SHA" --arg path ".github/workflows/build-$platform.yml" \
+                '.head_sha == $sha and .conclusion == "success" and .path == $path'
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-${{ github.sha }}
+          run-id: ${{ inputs.windows_run }}
+          github-token: ${{ github.token }}
+          path: windows
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-${{ github.sha }}
+          run-id: ${{ inputs.android_run }}
+          github-token: ${{ github.token }}
+          path: android
+      - name: Verify checksums and provenance without publishing
+        run: |
+          for platform in windows android; do
+            (cd "$platform" && grep -Fx "$GITHUB_SHA" UGN-REVISION.txt && sha256sum -c SHA256SUMS)
+          done
+          for file in windows/UGN-Blender-Preview-1-Windows-x64-{Setup.exe,Portable.zip} android/UGN-Blender-Preview-1-Android-arm64.apk; do
+            test -s "$file"
+            grep -F "  ${file##*/}" "${file%/*}/SHA256SUMS"
+          done

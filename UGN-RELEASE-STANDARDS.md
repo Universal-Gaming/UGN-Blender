@@ -10,3 +10,11 @@ Development only; no release approval implied.
 - CI must compile real native applications, upload artifacts and SHA-256 checksums; no placeholder binaries.
 - Record build logs, smoke-test results and known issues. Hardware tests on Windows and Android remain required before stable release.
 - Preview artifacts may be offered for user testing only after successful build and packaging; never claim UGN Studios approval without user acceptance.
+
+## Preview controls
+
+The development branch is public. Leave UGN_DISTRIBUTION_CLEARED unset until the owner has cleared branding, the corresponding source package and public artifact access. Until then the hosted jobs retain diagnostics only. For private testing use a controlled local machine and retain its out directory. Keep signing keys off runners shared with untrusted code.
+
+The candidate verification workflow compares both successful native run IDs to the selected revision, validates SHA-256 files and requires the three target names. It has read-only permissions. Public prerelease creation is a separate decision after all gates, including physical-device acceptance. Do not treat a skipped job or a successful inventory job as compilation.
+
+[GitHub's standard runner specifications](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) list four CPUs, 16 GB RAM and 14 GB storage for public x64 jobs. Actual disk varies. [Actions limits](https://docs.github.com/en/actions/reference/limits) include six hours per hosted job and plan-dependent artifact storage (500 MB on Free). Check available storage before enabling uploads. Preserve source manifests and test evidence independently of five-day CI retention.
