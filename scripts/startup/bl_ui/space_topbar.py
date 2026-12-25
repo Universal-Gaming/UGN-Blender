@@ -136,6 +136,10 @@ class TOPBAR_MT_blender(Menu):
 
         layout.operator("wm.splash")
         layout.operator("wm.splash_about")
+        layout.separator()
+        layout.operator("wm.url_open", text="UGN Studios Projects").url = "https://universal-gaming.github.io/UGN-Links/"
+        layout.operator("wm.url_open", text="UGN Blender Source Code").url = "https://github.com/Universal-Gaming/UGN-Blender"
+        layout.operator("wm.url_open", text="Report UGN Blender Issue").url = "https://github.com/Universal-Gaming/UGN-Blender/issues"
 
         layout.separator()
 
