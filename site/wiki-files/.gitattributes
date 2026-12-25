@@ -1,0 +1,3 @@
+# Small static tutorial downloads must be served directly by GitHub Pages.
+*.webp -filter -merge -diff -text
+*.zip -filter -merge -diff -text
