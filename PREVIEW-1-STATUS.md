@@ -1,10 +1,12 @@
 # Preview 1 engineering status
 
-**Internal testing only. Android package checks passed. No device or release approval.**
+**UGN Model Engine is the new product name. Rebuilt packages require fresh checks.**
+
+The earlier UGN Blender artifacts below are private. The owner opened Android Quick Setup. Windows installer testing, cross-device project transfer, dependency source review and public release approval remain open. The original GitHub URL and Android application ID are retained for compatibility.
 
 | Target | Evidence | Open gates |
 | --- | --- | --- |
-| Windows x64 | Prepared upstream 5.3.1 locally. [Hosted inventory](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51718591449) found VS 2022 and available disk. [First native job](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51718728153) for 16a53bed stopped at menu patch parsing after dependency checkout. Replaced the patch with edits tested on LF and CRLF on both pinned trees. [Retry for ee5a7696](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51719900567) built blender.exe, passed the background smoke script and packaged the installer and portable ZIP. Only diagnostics were retained. | Private binary retention, checksum verification, GPU review, interactive and installation checks on Windows 10/11 |
+| Windows x64 | Prepared upstream 5.3.1 locally. [Hosted inventory](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51718591449) found VS 2022 and available disk. [First native job](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51718728153) for 16a53bed stopped at menu patch parsing after dependency checkout. Replaced the patch with edits tested on LF and CRLF on both pinned trees. [Retry for ee5a7696](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51719900567) built blender.exe, passed the background smoke script and packaged the installer and portable ZIP. [Private rebuild](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51773389001) at 57e8d4f9 passed background tests and produced a checksum-verified installer. | GPU review, interactive and installation checks on Windows 10/11 |
 | Android ARM64 | Revision 6a9fec11 linked and installed the editor and assembled a test-signed APK. Static package checks passed. The owner screenshot shows Quick Setup over the viewport on an Android phone. | Vulkan diagnostics, gestures, lifecycle, save/reopen and device compatibility |
 | Shared | [Source checks](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51718728141) passed. C++ factory color test passed against all three headers. | Visual review and real cross-platform project transfer |
 

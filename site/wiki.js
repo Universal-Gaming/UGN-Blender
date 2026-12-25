@@ -351,7 +351,7 @@ function wiki(k){
   };
   $('#main').innerHTML=`<div class="wiki">
     <aside aria-label="Wiki lessons">
-      <label for="q">UGN Blender wiki</label>
+      <label for="q">UGN Model Engine wiki</label>
       <input id="q" type="search" placeholder="Search ${lessons.length} lessons" autocomplete="off">
       <details class="contents"><summary>Browse lessons</summary>
         <div class="results"></div></details>

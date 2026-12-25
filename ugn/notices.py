@@ -10,6 +10,8 @@ project = Path(__file__).resolve().parent.parent
 def stage(upstream, destination):
     folder = destination / 'UGN-Licensing'
     folder.mkdir(parents=True, exist_ok=True)
+    # Android stages the versioned data folder separately from the install license tree.
+    shutil.copytree(upstream / 'release/license', folder / 'third-party', dirs_exist_ok=True)
     for source in (project / 'UGN-LICENSING.md', project / 'THIRD-PARTY-NOTICES.md',
                    upstream / 'AUTHORS', upstream / 'COPYING',
                    upstream / 'doc/license/GPL-license.txt',

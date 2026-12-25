@@ -1,6 +1,6 @@
 # UGN Studios licensing
 
-© 2026 UGN Studios for original contributions to UGN Blender.
+© 2026 UGN Studios for original contributions to UGN Model Engine.
 
 ## Editor and artwork
 
@@ -14,8 +14,8 @@ UGN Studios claims no ownership of models, scenes, animations or renders you mak
 
 ## Credits and names
 
-UGN Blender is an independent UGN Studios project based on Blender. Upstream authors and third parties retain their rights and notices. See AUTHORS, COPYING and THIRD-PARTY-NOTICES.md. Blender Foundation affiliation or endorsement is not implied. The software license grants no trademark clearance and UGN branding adds no restrictions to GPL rights.
+UGN Model Engine is an independent UGN Studios project based on Blender. Upstream authors and third parties retain their rights and notices. See AUTHORS, COPYING and THIRD-PARTY-NOTICES.md. Blender Foundation affiliation or endorsement is not implied. The software license grants no trademark clearance and UGN branding adds no restrictions to GPL rights.
 
 ## Learning materials
 
-The UGN Blender wiki lesson text adapts the Blender Manual by the Blender Documentation Team (https://docs.blender.org/manual/en/latest/). UGN Studios rewrote the instructions and added its own projects and platform notes. The lesson text is licensed under Creative Commons Attribution-ShareAlike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Give credit, link the license, indicate changes and share adaptations under the same terms.
+The UGN Model Engine wiki lesson text adapts the Blender Manual by the Blender Documentation Team (https://docs.blender.org/manual/en/latest/). UGN Studios rewrote the instructions and added its own projects and platform notes. The lesson text is licensed under Creative Commons Attribution-ShareAlike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Give credit, link the license, indicate changes and share adaptations under the same terms.

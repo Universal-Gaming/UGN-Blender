@@ -25,10 +25,10 @@ BEGIN
       VALUE "FileVersion", BLEN_VER_RC_STR
       VALUE "ProductVersion", BLEN_VER_RC_STR
       VALUE "CompanyName", "UGN Studios"
-      VALUE "FileDescription", "UGN Blender Preview 1"
+      VALUE "FileDescription", "UGN Model Engine Preview 1"
       VALUE "LegalCopyright", "GPLv3 (Blender Foundation)"
       VALUE "OriginalFilename", "blender.exe"
-      VALUE "ProductName", "UGN Blender Preview 1"
+      VALUE "ProductName", "UGN Model Engine Preview 1"
     END
   END
   BLOCK "VarFileInfo"

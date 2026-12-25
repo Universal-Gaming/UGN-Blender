@@ -1,4 +1,4 @@
-# UGN Blender website
+# UGN Model Engine website
 
 Edit site/ on development/ugn-rebrand. It adapts the supplied website archive, with icon.svg and logo.svg copied from ugn/art and orbit.svg and stars.svg derived from the editor splash. The WebGL exercise is isolated in demo.html and loads Three.js r128 from cdnjs only when opened.
 

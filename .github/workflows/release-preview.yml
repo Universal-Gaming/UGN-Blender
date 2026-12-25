@@ -52,7 +52,7 @@ jobs:
           for platform in windows android; do
             (cd "$platform" && grep -Fx "$GITHUB_SHA" UGN-REVISION.txt && sha256sum -c SHA256SUMS)
           done
-          for file in windows/UGN-Blender-Preview-1-Windows-x64-{Setup.exe,Portable.zip} android/UGN-Blender-Preview-1-Android-arm64.apk; do
+          for file in windows/UGN-Model-Engine-Preview-1-Windows-x64-{Setup.exe,Portable.zip} android/UGN-Model-Engine-Preview-1-Android-arm64.apk; do
             test -s "$file"
             grep -F "  ${file##*/}" "${file%/*}/SHA256SUMS"
           done

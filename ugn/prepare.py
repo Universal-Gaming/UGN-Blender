@@ -29,9 +29,9 @@ def menu(root):
     replace(path, 'layout.menu("TOPBAR_MT_blender", text=""',
             'layout.menu("TOPBAR_MT_blender", text="UGN"')
     replace(path, 'layout.menu("TOPBAR_MT_blender", text="Blender")',
-            'layout.menu("TOPBAR_MT_blender", text="UGN Blender")')
+            'layout.menu("TOPBAR_MT_blender", text="UGN Model Engine")')
     replace(path, 'class TOPBAR_MT_blender(Menu):\n    bl_label = "Blender"',
-            'class TOPBAR_MT_blender(Menu):\n    bl_label = "UGN Blender"')
+            'class TOPBAR_MT_blender(Menu):\n    bl_label = "UGN Model Engine"')
     replace(path, 'Load Factory Blender Settings', 'Load Factory Settings')
 
 
@@ -46,10 +46,10 @@ def common(root):
     replace(menus, 'label = "Blender Dark"', 'label = "UGN Cosmic"')
     replace(menus, 'text="Support", icon=\'URL\').url = "https://www.blender.org/support/"',
             'text="UGN Support", icon=\'URL\').url = "https://github.com/Universal-Gaming/UGN-Blender/issues"')
-    replace(menus, 'Blender is free software', 'UGN Blender is free software')
+    replace(menus, 'Blender is free software', 'UGN Model Engine is free software')
     rc = root / 'release/windows/icons/winblender.rc'
     replace(rc, '"Blender Foundation"', '"UGN Studios"')
-    replace(rc, ', "Blender"', ', "UGN Blender Preview 1"')
+    replace(rc, ', "Blender"', ', "UGN Model Engine Preview 1"')
     for name in ('winblender', 'winblenderfile'):
         shutil.copyfile(ART / 'app.ico', rc.with_name(name + '.ico'))
 
@@ -121,7 +121,7 @@ def android(root):
                     src[src.index('        /* Support opening'):])
     replace(main / 'AndroidManifest.xml', 'android:screenOrientation="userLandscape"',
             'android:resizeableActivity="true"')
-    replace(res / 'values/strings.xml', '>Blender<', '>UGN Blender<')
+    replace(res / 'values/strings.xml', '>Blender<', '>UGN Model Engine<')
     replace(res / 'values/colors.xml', '#181818', '#0b1025')
     shutil.copyfile(ART / 'background.xml', res / 'values/ic_launcher_background.xml')
     for name in ('foreground','monochrome'):
@@ -150,15 +150,15 @@ def prepare(platform, root):
     menu(root)
     wm = root / 'source/blender/windowmanager/intern'
     win = wm / 'wm_window.cc'
-    replace(win, 'StringRef("Blender")', 'StringRef("UGN Blender")')
-    replace(win, 'StringRef(" — Blender ")', 'StringRef(" — UGN Blender ")')
+    replace(win, 'StringRef("Blender")', 'StringRef("UGN Model Engine")')
+    replace(win, 'StringRef(" — Blender ")', 'StringRef(" — UGN Model Engine ")')
     splash = wm / 'wm_splash_screen.cc'
     credits = (HERE.parent / splash.relative_to(root)).read_text(encoding='utf8')
-    credits = credits[credits.index('  uiItemL_ex(&col, IFACE_("UGN Blender"'):]
+    credits = credits[credits.index('  uiItemL_ex(&col, IFACE_("UGN Model Engine"'):]
     replace(splash, '  uiItemL_ex(&col, IFACE_("Blender"), ICON_NONE, true, false);',
             credits.split('\n\n')[0])
-    replace(splash, 'About Blender', 'About UGN Blender')
-    replace(splash, 'information about Blender', 'information about UGN Blender')
+    replace(splash, 'About Blender', 'About UGN Model Engine')
+    replace(splash, 'information about Blender', 'information about UGN Model Engine')
     shutil.copyfile(ART / 'splash.png', root / 'release/datafiles/splash.png')
     common(root)
     theme.apply(root)

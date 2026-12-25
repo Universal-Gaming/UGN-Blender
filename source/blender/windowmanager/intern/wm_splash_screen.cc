@@ -607,7 +607,7 @@ static ui::Block *wm_block_about_create(bContext *C, ARegion *region, void * /*a
 
   ui::Layout &col = layout.column(true);
 
-  uiItemL_ex(&col, IFACE_("UGN Blender"), ICON_NONE, true, false);
+  uiItemL_ex(&col, IFACE_("UGN Model Engine"), ICON_NONE, true, false);
   uiItemL_ex(&col, IFACE_("Developed by UGN Studios"), ICON_NONE, false, false);
   uiItemL_ex(&col, IFACE_("Based on Blender - GNU GPL"), ICON_NONE, false, false);
 
@@ -632,9 +632,9 @@ static wmOperatorStatus wm_splash_about_invoke(bContext *C,
 
 void WM_OT_splash_about(wmOperatorType *ot)
 {
-  ot->name = "About UGN Blender";
+  ot->name = "About UGN Model Engine";
   ot->idname = "WM_OT_splash_about";
-  ot->description = "Open a window with information about UGN Blender";
+  ot->description = "Open a window with information about UGN Model Engine";
 
   ot->invoke = wm_splash_about_invoke;
   ot->poll = WM_operator_winactive;

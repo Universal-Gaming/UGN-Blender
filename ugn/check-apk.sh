@@ -11,6 +11,9 @@ apk="$build/gradle/app/build/outputs/apk/release/app-release.apk"
 grep -F "package: name='us.universalgaming.ugnblender'" "$out"/badging.txt
 grep -F "native-code: 'arm64-v8a'" "$out"/badging.txt
 unzip -tq "$apk"
+grep -F "application-label:'UGN Model Engine'" "$out/badging.txt"
+unzip -p "$apk" assets/UGN-Licensing/third-party/license.md > "$build/dependency-license.md"
+test -s "$build/dependency-license.md"
 for notice in UGN-LICENSING.md THIRD-PARTY-NOTICES.md AUTHORS COPYING GPL-license.txt GPL3-license.txt; do
     unzip -p "$apk" "assets/UGN-Licensing/$notice" > "$build/$notice"
     test -s "$build/$notice"
@@ -22,10 +25,10 @@ unzip -p "$apk" lib/arm64-v8a/libc++_shared.so >"$build/check-runtime.so"
 readelf -h "$build/check-runtime.so" | grep -F AArch64
 readelf --dyn-syms --wide "$build/check-runtime.so" |
   awk '$7 != "UND" && $8 == "_ZNSt6__ndk113__hash_memoryEPKvm" {found=1} END {exit !found}'
-verified="$out/UGN-Blender-Preview-1-Android-arm64.apk"
+verified="$out/UGN-Model-Engine-Preview-1-Android-arm64.apk"
 cp "$apk" "$verified"
 apk="$verified"
-(cd "$out" && sha256sum UGN-Blender-Preview-1-Android-arm64.apk > SHA256SUMS)
+(cd "$out" && sha256sum UGN-Model-Engine-Preview-1-Android-arm64.apk > SHA256SUMS)
 if [[ -n "${ANDROID_SERIAL:-}" ]]; then
   adb install -r "$apk"
   id=us.universalgaming.ugnblender

@@ -8,7 +8,7 @@ try {
     python -X utf8 ugn/checkout.py windows upstream
     cmake -S upstream -B build -G 'Visual Studio 17 2022' -A x64 -C upstream/build_files/cmake/config/blender_release.cmake "-DCMAKE_INSTALL_PREFIX=$PWD/install"
     cmake --build build --config Release --target INSTALL --parallel 4
-    if ((Get-Item install/blender.exe).VersionInfo.ProductName -ne 'UGN Blender Preview 1') {
+    if ((Get-Item install/blender.exe).VersionInfo.ProductName -ne 'UGN Model Engine Preview 1') {
         throw 'Unexpected executable metadata'
     }
     Copy-Item THIRD-PARTY-NOTICES.md,upstream/COPYING,upstream/AUTHORS install
@@ -28,9 +28,13 @@ try {
             throw 'Interactive viewport test failed'
         }
     }
+    Copy-Item upstream/lib/windows_x64/deps.md out/windows-dependencies.txt
+    Get-ChildItem install -Recurse -File | ForEach-Object {
+        [IO.Path]::GetRelativePath((Resolve-Path install).Path, $_.FullName)
+    } | Set-Content out/installed-files.txt
     iscc ugn/setup.iss
     New-Item -ItemType Directory install/portable | Out-Null
-    7z a -tzip out/UGN-Blender-Preview-1-Windows-x64-Portable.zip ./install/*
+    7z a -tzip out/UGN-Model-Engine-Preview-1-Windows-x64-Portable.zip ./install/*
     Get-FileHash out/*.zip,out/*.exe -Algorithm SHA256 | ForEach-Object {
         "$($_.Hash)  $(Split-Path $_.Path -Leaf)"
     } | Set-Content out/SHA256SUMS

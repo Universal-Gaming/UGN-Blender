@@ -40,7 +40,7 @@ for i in range(66):
 sky+='<g transform="translate(1300 310) scale(3.2)">'+paths()+'</g>'
 sky+='''<g font-family="DejaVu Sans" fill="#f6f7ff">
 <text x="113" y="348" font-size="34" letter-spacing="9" fill="#72ecff">UGN STUDIOS</text>
-<text x="105" y="505" font-size="122" font-weight="bold" letter-spacing="-6">UGN Blender</text>
+<text x="105" y="505" font-size="84" font-weight="bold" letter-spacing="-4">UGN Model Engine</text>
 <text x="110" y="590" font-size="43">Create Without Limits.</text>
 <text x="113" y="854" font-size="30" letter-spacing="7" fill="#c7abff">PREVIEW 1</text></g>'''
 export('splash',frame(sky,2000,1000),2400)

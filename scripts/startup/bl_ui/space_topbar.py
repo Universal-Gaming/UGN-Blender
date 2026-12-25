@@ -114,7 +114,7 @@ class TOPBAR_MT_editor_menus(Menu):
         if getattr(context.area, "show_menus", False):
             layout.menu("TOPBAR_MT_blender", text="UGN", icon='BLENDER')
         else:
-            layout.menu("TOPBAR_MT_blender", text="UGN Blender")
+            layout.menu("TOPBAR_MT_blender", text="UGN Model Engine")
 
         layout.menu("TOPBAR_MT_file")
         layout.menu("TOPBAR_MT_edit")
@@ -129,7 +129,7 @@ class TOPBAR_MT_editor_menus(Menu):
 
 
 class TOPBAR_MT_blender(Menu):
-    bl_label = "UGN Blender"
+    bl_label = "UGN Model Engine"
 
     def draw(self, _context):
         layout = self.layout
@@ -138,8 +138,8 @@ class TOPBAR_MT_blender(Menu):
         layout.operator("wm.splash_about")
         layout.separator()
         layout.operator("wm.url_open", text="UGN Studios Projects").url = "https://universal-gaming.github.io/UGN-Links/"
-        layout.operator("wm.url_open", text="UGN Blender Source Code").url = "https://github.com/Universal-Gaming/UGN-Blender"
-        layout.operator("wm.url_open", text="Report UGN Blender Issue").url = "https://github.com/Universal-Gaming/UGN-Blender/issues"
+        layout.operator("wm.url_open", text="UGN Model Engine Source Code").url = "https://github.com/Universal-Gaming/UGN-Blender"
+        layout.operator("wm.url_open", text="Report UGN Model Engine Issue").url = "https://github.com/Universal-Gaming/UGN-Blender/issues"
 
         layout.separator()
 

@@ -1,4 +1,4 @@
-# UGN Blender — Preview 1 release gates
+# UGN Model Engine — Preview 1 release gates
 
 Development only; no release approval implied.
 

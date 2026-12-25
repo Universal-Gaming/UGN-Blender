@@ -1,8 +1,8 @@
-# UGN Blender
+# UGN Model Engine
 
 **Create Without Limits.** Developed by UGN Studios as an independent Blender derivative.
 
-![UGN Blender Preview 1](ugn/art/splash.png)
+![UGN Model Engine Preview 1](ugn/art/splash.png)
 
 Preview 1 is in development. See [current status](PREVIEW-1-STATUS.md), [known issues](KNOWN-ISSUES.md) and [release gates](UGN-RELEASE-STANDARDS.md) before testing.
 

@@ -38,7 +38,7 @@ jobs:
         shell: pwsh
         run: |
           $openssl = Join-Path $env:ProgramFiles 'Git/usr/bin/openssl.exe'
-          $installer = 'out/UGN-Blender-Preview-1-Windows-x64-Setup.exe'
+          $installer = 'out/UGN-Model-Engine-Preview-1-Windows-x64-Setup.exe'
           if (!(Test-Path $installer) -or (Get-Item $installer).Length -gt 380MB) {
             throw 'Missing installer or private transfer size budget exceeded'
           }
