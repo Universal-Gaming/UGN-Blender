@@ -8,4 +8,8 @@ Downloads use public GitHub Releases only. Keep private test files out of this t
 
 Publish only the site subtree with GitHub Pages set to gh-pages at the root. From a clean development checkout, after reviewing and pushing changes, run the following. Stop on a non-fast-forward and reconcile other edits.
 
-    git subtree push --prefix site origin gh-pages
+    git fetch origin refs/heads/gh-pages:refs/remotes/origin/gh-pages
+    git diff --stat origin/gh-pages HEAD:site
+    # Review the diff before proceeding. Only publish the intended site changes.
+    publish=$(git commit-tree HEAD:site -p origin/gh-pages -m "Publish site from $(git rev-parse HEAD)")
+    git push origin "$publish:refs/heads/gh-pages"
