@@ -61,6 +61,17 @@ def android_compiler_fixes(root):
             'this->allocator->template allocate_array<Node>(batch_size)')
 
 
+def android_paint_atomics(root):
+    # NDK r28c libc++ lacks atomic_ref. Blender's uint32 helpers provide
+    # sequential consistency, covering the original acquire/release pair.
+    paint = root / 'source/blender/editors/sculpt_paint/mesh/paint_image_3d.cc'
+    replace(paint, '#include <atomic>', '#include "atomic_ops.h"')
+    replace(paint, 'std::atomic_ref<uint32_t> pushed(tile_pushed[tile_index]);',
+            'uint32_t *pushed = &tile_pushed[tile_index];')
+    replace(paint, 'pushed.load(std::memory_order_acquire)', 'atomic_load_uint32(pushed)')
+    replace(paint, 'pushed.store(1, std::memory_order_release);', 'atomic_store_uint32(pushed, 1);')
+
+
 def android_vulkan_headers(root):
     # The ARM64 bundle only provides SPIR-V. r28c's system headers predate
     # VK_KHR_dynamic_rendering_local_read. Keep the device loader and ABI.
@@ -74,6 +85,7 @@ def android_vulkan_headers(root):
 
 def android(root):
     android_compiler_fixes(root)
+    android_paint_atomics(root)
     android_vulkan_headers(root)
     app = root / 'release/android/app'
     main = app / 'src/main'
