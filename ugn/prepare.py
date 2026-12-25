@@ -54,7 +54,15 @@ def common(root):
         shutil.copyfile(ART / 'app.ico', rc.with_name(name + '.ico'))
 
 
+def android_compiler_fixes(root):
+    # Backport the KD-tree fix from upstream 5087d6fa for NDK r28c Clang.
+    replace(root / 'source/blender/blenlib/intern/kdtree.cc',
+            'this->allocator->allocate_array<Node>(batch_size)',
+            'this->allocator->template allocate_array<Node>(batch_size)')
+
+
 def android(root):
+    android_compiler_fixes(root)
     app = root / 'release/android/app'
     main = app / 'src/main'
     res = main / 'res'

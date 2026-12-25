@@ -13,3 +13,5 @@ The Linux 4.3.2 Blender installation passed the separate smoke script after disa
 Android setup required an SDK-visible NDK directory for nested CMake probes, Linux host libraries and TEST_PYTHON_EXE. The Gradle help task succeeded through the configured proxy. The installed runtime lacked the javac executable. A standalone JDK then failed to resolve AAPT2 with its default trust store. Using the full Corretto 21 JDK with the managed Java trust store resolved it. All seven tasks for :app:compileReleaseJavaWithJavac succeeded.
 
 See [known issues](KNOWN-ISSUES.md), [build inputs](UPSTREAM.md) and [test gates](TESTING.md). Read the actual native job results and compiler logs before treating a revision as usable.
+
+NDK r28c Clang rejected the dependent allocate_array call in kdtree.cc at line 134 on the Android pin. The Android preparation step now backports the upstream 5087d6fa template qualification. The isolated Ninja target compiled successfully and produced an AArch64 object. Full installation and APK checks remain open.
