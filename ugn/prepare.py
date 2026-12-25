@@ -61,8 +61,20 @@ def android_compiler_fixes(root):
             'this->allocator->template allocate_array<Node>(batch_size)')
 
 
+def android_vulkan_headers(root):
+    # The ARM64 bundle only provides SPIR-V. r28c's system headers predate
+    # VK_KHR_dynamic_rendering_local_read. Keep the device loader and ABI.
+    headers = root / 'lib/linux_x64/vulkan/include/vulkan/vulkan_core.h'
+    if 'VK_KHR_DYNAMIC_RENDERING_LOCAL_READ_EXTENSION_NAME' not in headers.read_text():
+        raise ValueError('Missing pinned Vulkan 1.4.341 headers for Android')
+    setting = 'set(VULKAN_INCLUDE_DIRS "${LIBDIR}/vulkan/include")'
+    replace(root / 'build_files/cmake/platform/platform_unix.cmake', setting,
+            setting + '\n      list(APPEND VULKAN_INCLUDE_DIRS "${CMAKE_SOURCE_DIR}/lib/linux_x64/vulkan/include")')
+
+
 def android(root):
     android_compiler_fixes(root)
+    android_vulkan_headers(root)
     app = root / 'release/android/app'
     main = app / 'src/main'
     res = main / 'res'
