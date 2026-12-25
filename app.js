@@ -22,7 +22,7 @@ const pages = {
  home:()=>hero+downloads+`<section class="row more"><div><h2>Explore the 3D viewport</h2><p>Practice orbiting, transforming objects and setting keyframes in a browser exercise.</p></div>${link('#demo','Try the demo →','btn')}</section>`,
  features:()=>'<h1>Features</h1><p>These tools come from Blender. Availability and performance in Preview 1 vary by platform.</p>'+grid(F)+link('#demo','Try the viewport exercise →','btn'),
  demo:()=>`<h1>Viewport exercise</h1><p>This browser demo runs in memory and cannot save BLEND files. Drag to orbit, scroll or pinch to zoom, and tap an object to select it. Choose Move, Rotate or Scale and drag to transform.</p><iframe title="Interactive 3D exercise" src="demo.html"></iframe>`,
- roadmap:()=>`<h1>Roadmap</h1>${grid([['Windows x64','The native editor passed a background render and project save test. Interactive installer and GPU testing remain.'],['Android ARM64','The test APK reached Quick Setup on a phone. Gesture, project and foldable display tests remain.'],['Preview 1','Test project exchange between platforms, verify installation and complete the corresponding-source review.'],['Future tools','Explore Minecraft models, Bedrock geometry and game asset workflows for Godot and Unreal Engine.']])}${link(docs+'PREVIEW-1-STATUS.md','Engineering status →')}`,
+ roadmap:()=>`<h1>Roadmap</h1>${grid([['Windows x64','The native editor passed a background render and project save test. Interactive installer and GPU testing remain.'],['Android ARM64','The renamed APK passed ARM64 and signature checks. Gesture, project and foldable display tests remain.'],['Preview 1','Test project exchange between platforms, verify installation and complete the corresponding-source review.'],['Future tools','Explore Minecraft models, Bedrock geometry and game asset workflows for Godot and Unreal Engine.']])}${link(docs+'PREVIEW-1-STATUS.md','Engineering status →')}`,
  about:()=>`<h1>About UGN Studios</h1><p>UGN Studios develops games, creative software and tools for developers. UGN Model Engine brings the Blender workflow to desktop and mobile with the UGN Cosmic theme.</p><div class="row">${link('https://universal-gaming.github.io/UGN-Links/','UGN Studios projects →','btn')}${link(gh+'/issues','Report an issue →','btn')}${link('#licensing','UGN Studios licensing')}</div><h2>Site statistics</h2><span id="visits" title="Page loads including repeat visits">Visitors: —</span><p>The visitor badge requests an image from hits.sh once per site load, including repeat visits. The service receives your network address. Switching wiki pages does not add a visit. Download counts come from public GitHub Release assets and include repeat downloads.</p>`,
  licensing:()=>`<h1>UGN Studios licensing</h1>
  <p>© 2026 UGN Studios for original contributions to UGN Model Engine. This independent project builds on ${link('https://www.blender.org/','Blender')}. The Blender Foundation and upstream contributors retain their rights.</p>
@@ -53,11 +53,11 @@ async function privateDownloads(notice){
  if(!ownerOrigin)return false;
  const file=(name,title,style='')=>link(ownerOrigin+'/'+name,title,style);
  $('#download .title span').textContent='Private owner testing';
- $('#Android .action').innerHTML=file('UGN-Blender-Preview-1-'+platforms[1][3],arrow+' Download APK','btn primary');
- $('#Android .info').innerHTML='ARM64 · 285 MB '+file('UGN-Android-Test.zip','ZIP fallback')+' '+file('SHA256SUMS','SHA-256');
+ $('#Android .action').innerHTML=file('model/'+prefix+platforms[1][3],arrow+' Download APK','btn primary');
+ $('#Android .info').innerHTML='ARM64 · 285 MB '+file('model/UGN-Model-Engine-Android-Test.zip','ZIP fallback')+' '+file('model/SHA256SUMS','SHA-256');
  $('#Windows .action').innerHTML=file('UGN-Blender-Preview-1-'+platforms[0][3],arrow+' Download EXE','btn primary');
  $('#Windows .info').innerHTML='x64 · 230 MB '+link(gh+'/actions/runs/51773389001','Build log →')+' '+file('Windows-SHA256SUMS','SHA-256');
- notice.innerHTML='These earlier test builds display the former UGN Blender name. Sign in with the preview owner account. '+file('OWNER-TEST.md','Test instructions')+' · '+file('UGN-Preview-1-Android-source.tar.gz','Android source snapshot');
+ notice.innerHTML='Windows is the earlier UGN Blender test build. Android updates the existing app. Back up projects first. Sign in with the preview owner account. '+file('model/OWNER-TEST.md','Test instructions')+' · '+file('model/'+prefix+'Android-source.tar.gz','Android source snapshot');
  return true;
 }
 let pending;
@@ -93,7 +93,8 @@ async function updateDownloads(){
     const packages=assets.filter(a=>names.includes(a.name));
     count+=packages.reduce((n,a)=>n+a.download_count,0);
     const sums=assets.find(a=>a.name==='SHA256SUMS');
-    if(active||!sums||!packages.length)continue;
+    const source=assets.find(a=>a.name===prefix+name+'-source.tar.gz');
+    if(active||!sums||!source||!packages.length)continue;
     active=available=true;
     const action=panel.querySelector('.action');
     action.replaceChildren();
@@ -107,7 +108,10 @@ async function updateDownloads(){
     const checksum=document.createElement('a');
     checksum.href=sums.browser_download_url;
     checksum.textContent='SHA-256';
-    panel.querySelector('.state').replaceChildren(checksum);
+    const code=document.createElement('a');
+    code.href=source.browser_download_url;
+    code.textContent='Source';
+    panel.querySelector('.state').replaceChildren(checksum,' · ',code);
    }
    if(!active) panel.querySelector('.state').textContent='No public build yet';
    panel.querySelector('b').textContent=count.toLocaleString();
