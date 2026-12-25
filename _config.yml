@@ -1,0 +1,20 @@
+exclude:
+  - AUTHORS
+  - CMakeLists.txt
+  - COPYING
+  - GNUmakefile
+  - README.md
+  - assets
+  - build_files
+  - doc
+  - extern
+  - intern
+  - lib
+  - locale
+  - make.bat
+  - pyproject.toml
+  - release
+  - scripts
+  - source
+  - tests
+  - tools

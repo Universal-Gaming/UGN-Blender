@@ -1,0 +1,101 @@
+const arrow = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>';
+const book = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 6Q6 3 2 5v14q5-2 10 1 5-3 10-1V5q-4-2-10 1v14"/></svg>';
+const platforms = [
+ ['Windows','x64','EXE','Windows-x64-Setup.exe','<path d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/>'],
+ ['Android','ARM64','APK','Android-arm64.apk','<path fill-rule="evenodd" d="M1 18a11 11 0 0 1 22 0H1m6-4a1 1 0 1 0 2 0 1 1 0 1 0-2 0m8 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M7 9 4.5 5M17 9l2.5-4"/>']
+];
+const hero = `<section class="hero">
+<div><div class="label">UGN Studios <span></span> Preview 1</div>
+<h1>Create<br><em>Without Limits.</em></h1>
+<p>Model, animate and render in UGN Blender, an open-source 3D creation suite for Windows and Android.</p>
+<div class="row"><a class="btn primary" href="#download">${arrow} Downloads</a><a class="btn" href="#wiki">${book} Read the wiki</a></div></div>
+<img class="art" src="orbit.svg" alt="" fetchpriority="high"></section>`;
+const downloads = `<section id="download"><div class="row title"><h2>Preview 1 downloads</h2><span>Total downloads: <b id="total">—</b></span></div>
+<div class="grid">${platforms.map(([name,cpu,type,],i)=>`<section class="panel" id="${name}">
+<div class="row"><svg width="42" height="42" viewBox="0 0 24 24" fill="currentColor">${platforms[i][4]}</svg>
+<div><h3>${name}</h3><small>${cpu} &nbsp;·&nbsp; ${type}</small></div>
+<div class="action"><button class="btn" disabled>${arrow} Download ${type}</button></div></div>
+<div class="row info"><span>Downloads: <b>—</b></span><span class="state">Checking GitHub…</span></div></section>`).join('')}</div>
+<p id="notice" role="status">Checking public releases…</p></section>`;
+const grid = items => '<div class="grid">'+items.map(([title,body])=>`<section class="panel"><h3>${title}</h3><p>${body}</p></section>`).join('')+'</div>';
+const pages = {
+ home:()=>hero+downloads+`<section class="row more"><div><h2>Explore the 3D viewport</h2><p>Practice orbiting, transforming objects and setting keyframes in a browser exercise.</p></div>${link('#demo','Try the demo →','btn')}</section>`,
+ features:()=>'<h1>Features</h1><p>These tools come from Blender. Availability and performance in Preview 1 vary by platform.</p>'+grid(F)+link('#demo','Try the viewport exercise →','btn'),
+ demo:()=>`<h1>Viewport exercise</h1><p>This browser demo runs in memory and cannot save BLEND files. Drag to orbit, scroll or pinch to zoom, and tap an object to select it. Choose Move, Rotate or Scale and drag to transform.</p><iframe title="Interactive 3D exercise" src="demo.html"></iframe>`,
+ roadmap:()=>`<h1>Roadmap</h1>${grid([['Windows x64','The native editor passed a background render and project save test. Interactive installer and GPU testing remain.'],['Android ARM64','The test APK reached Quick Setup on a phone. Gesture, project and foldable display tests remain.'],['Preview 1','Test project exchange between platforms, check packages and complete licensing and naming reviews.'],['Future tools','Explore Minecraft models, Bedrock geometry and game asset workflows for Godot and Unreal Engine.']])}${link(docs+'PREVIEW-1-STATUS.md','Engineering status →')}`,
+ about:()=>`<h1>About UGN Studios</h1><p>UGN Studios develops games, creative software and tools for developers. UGN Blender brings the Blender workflow to desktop and mobile with the UGN Cosmic theme.</p><div class="row">${link('https://universal-gaming.github.io/UGN-Links/','UGN Studios projects →','btn')}${link(gh+'/issues','Report an issue →','btn')}${link('#licensing','Licensing')}</div><h2>Site statistics</h2><p>The visitor badge requests an image from hits.sh once per site load, including repeat visits. The service receives your network address. Switching wiki pages does not add a visit. Download counts come from public GitHub Release assets and include repeat downloads.</p>`,
+ licensing:()=>`<h1>Licensing</h1><p>Blender is copyright Blender Authors and contributors. Blender as distributed is licensed under the GNU GPL version 3 or later. Individual components retain their own licenses. UGN branding does not restrict GPL rights.</p><p>UGN Blender is a working name. Trademark review is pending. This independent project is developed by UGN Studios.</p><p>${link(docs+'THIRD-PARTY-NOTICES.md','Attribution and source obligations')} · ${link('https://www.blender.org/','Blender')} · ${link('https://threejs.org/','Three.js (MIT) for the demo')}</p>`
+};
+const prefix = 'UGN-Blender-Preview-1-';
+const portable = prefix+'Windows-x64-Portable.zip';
+let pending;
+async function releases(){
+ const result=[];
+ for(let page=1;;page++){
+  const r=await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100&page=${page}`,{signal:AbortSignal.timeout(10000)});
+  if(!r.ok) throw Error('GitHub unavailable');
+  const list=await r.json();
+  result.push(...list.filter(x=>!x.draft));
+  if(list.length<100) return result;
+ }
+}
+async function updateDownloads(){
+ const notice=$('#notice');
+ try{
+  const list=await (pending??=releases());
+  if(!notice.isConnected)return;
+  let total=0, available=false;
+  for(const [name,,,suffix] of platforms){
+   const panel=$('#'+name);
+   const names=[prefix+suffix];
+   if(name==='Windows')names.push(portable);
+   let count=0, active=false;
+   for(const release of list){
+    const assets=release.assets.filter(a=>a.state==='uploaded'&&a.size>0&&a.browser_download_url.startsWith(gh+'/releases/download/'));
+    const packages=assets.filter(a=>names.includes(a.name));
+    count+=packages.reduce((n,a)=>n+a.download_count,0);
+    const sums=assets.find(a=>a.name==='SHA256SUMS');
+    if(active||!sums||!packages.length)continue;
+    active=available=true;
+    const action=panel.querySelector('.action');
+    action.replaceChildren();
+    for(const a of packages){
+     const btn=document.createElement('a');
+     btn.className='btn primary';
+     btn.href=a.browser_download_url;
+     btn.textContent='Download '+a.name.split('.').pop().toUpperCase();
+     action.append(btn);
+    }
+    panel.querySelector('.state').innerHTML=link(sums.browser_download_url,'SHA-256');
+   }
+   if(!active) panel.querySelector('.state').textContent='Internal testing';
+   panel.querySelector('b').textContent=count.toLocaleString();
+   total+=count;
+  }
+  $('#total').textContent=total.toLocaleString();
+  notice.innerHTML=(available?'Verify the SHA-256 checksum before installing.':'Public downloads will open after testing and licensing review.')+' '+link(gh+'/releases','GitHub Releases →');
+ }catch{
+  pending=null;
+  if(!notice.isConnected)return;
+  document.querySelectorAll('.state').forEach(s=>s.textContent='Status unavailable');
+  notice.innerHTML='Could not load download totals. '+link(gh+'/releases','Check GitHub Releases →');
+ }
+}
+function route(){
+ const k=location.hash.slice(1)||'home', wk=k==='wiki'||k.startsWith('wiki-');
+ const page=k==='download'?'home':k;
+ if(wk) wiki(k);
+ else $('#main').innerHTML=Object.hasOwn(pages,page)?pages[page]():'<h1>Page not found</h1>'+link('#home','Return home');
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(wk?'wiki':page)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if($('#notice'))updateDownloads();
+ if(k==='download')$('#download').scrollIntoView();else scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+route();
+if(location.hostname==='universal-gaming.github.io'){
+ const badge=new Image();
+ badge.alt='Visitors: —';
+ badge.onload=()=>$('#visits').replaceChildren(badge);
+ badge.referrerPolicy='no-referrer';
+ badge.src='https://hits.sh/universal-gaming.github.io/UGN-Blender.svg?view=total&style=flat-square&label=Visitors%3A&color=623db6&labelColor=2d3858';
+}
