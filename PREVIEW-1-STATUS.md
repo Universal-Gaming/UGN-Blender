@@ -1,6 +1,12 @@
 # Preview 1 engineering status
 
-**UGN Model Engine is the new product name. Rebuilt packages require fresh checks.**
+**UGN Model Engine Preview 1 is in private testing.**
+
+Both targets use UGN revision 461c99e2b1f4ac1a1eb69c8b68147a3ed80f74bf. [Windows build and package results](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51790585784) must be verified before handoff. The locally rebuilt Android package has the UGN Model Engine label, retains the prior test certificate and passed v2 signature, ZIP, ABI, license asset and ELF checks. The 43 staged ARM64 libraries passed dependency and 16 KiB load alignment checks. A phone test of this new build is still needed.
+
+Android APK SHA-256 is `06880bfaae7080e0c9df52bb8d3eefd027bbe58096cf09eb95cf52f8c9568b2f`.
+
+## Earlier testing
 
 The earlier UGN Blender artifacts below are private. The owner opened Android Quick Setup. Windows installer testing, cross-device project transfer, dependency source review and public release approval remain open. The original GitHub URL and Android application ID are retained for compatibility.
 
