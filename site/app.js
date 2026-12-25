@@ -23,8 +23,18 @@ const pages = {
  features:()=>'<h1>Features</h1><p>These tools come from Blender. Availability and performance in Preview 1 vary by platform.</p>'+grid(F)+link('#demo','Try the viewport exercise →','btn'),
  demo:()=>`<h1>Viewport exercise</h1><p>This browser demo runs in memory and cannot save BLEND files. Drag to orbit, scroll or pinch to zoom, and tap an object to select it. Choose Move, Rotate or Scale and drag to transform.</p><iframe title="Interactive 3D exercise" src="demo.html"></iframe>`,
  roadmap:()=>`<h1>Roadmap</h1>${grid([['Windows x64','The native editor passed a background render and project save test. Interactive installer and GPU testing remain.'],['Android ARM64','The test APK reached Quick Setup on a phone. Gesture, project and foldable display tests remain.'],['Preview 1','Test project exchange between platforms, check packages and complete licensing and naming reviews.'],['Future tools','Explore Minecraft models, Bedrock geometry and game asset workflows for Godot and Unreal Engine.']])}${link(docs+'PREVIEW-1-STATUS.md','Engineering status →')}`,
- about:()=>`<h1>About UGN Studios</h1><p>UGN Studios develops games, creative software and tools for developers. UGN Blender brings the Blender workflow to desktop and mobile with the UGN Cosmic theme.</p><div class="row">${link('https://universal-gaming.github.io/UGN-Links/','UGN Studios projects →','btn')}${link(gh+'/issues','Report an issue →','btn')}${link('#licensing','Licensing')}</div><h2>Site statistics</h2><span id="visits" title="Page loads including repeat visits">Visitors: —</span><p>The visitor badge requests an image from hits.sh once per site load, including repeat visits. The service receives your network address. Switching wiki pages does not add a visit. Download counts come from public GitHub Release assets and include repeat downloads.</p>`,
- licensing:()=>`<h1>Licensing</h1><p>Blender is copyright Blender Authors and contributors. Blender as distributed is licensed under the GNU GPL version 3 or later. Individual components retain their own licenses. UGN branding does not restrict GPL rights.</p><p>UGN Blender is a working name. Trademark review is pending. This independent project is developed by UGN Studios.</p><p>${link(docs+'THIRD-PARTY-NOTICES.md','Attribution and source obligations')} · ${link('https://www.blender.org/','Blender')} · ${link('https://threejs.org/','Three.js (MIT) for the demo')}</p>`
+ about:()=>`<h1>About UGN Studios</h1><p>UGN Studios develops games, creative software and tools for developers. UGN Blender brings the Blender workflow to desktop and mobile with the UGN Cosmic theme.</p><div class="row">${link('https://universal-gaming.github.io/UGN-Links/','UGN Studios projects →','btn')}${link(gh+'/issues','Report an issue →','btn')}${link('#licensing','UGN Studios licensing')}</div><h2>Site statistics</h2><span id="visits" title="Page loads including repeat visits">Visitors: —</span><p>The visitor badge requests an image from hits.sh once per site load, including repeat visits. The service receives your network address. Switching wiki pages does not add a visit. Download counts come from public GitHub Release assets and include repeat downloads.</p>`,
+ licensing:()=>`<h1>UGN Studios licensing</h1>
+ <p>© 2026 UGN Studios for original contributions to UGN Blender. This independent project builds on ${link('https://www.blender.org/','Blender')}. The Blender Foundation and upstream contributors retain their rights.</p>
+ <h2>What you can do with the editor</h2>
+ <p>Use it for personal or commercial work. UGN Studios provides its original editor code, UGN Cosmic theme and application artwork under the ${link('https://www.gnu.org/licenses/gpl-3.0.html','GNU GPL version 3 or later')}. You can study, modify and share the software under those terms. If you distribute covered binaries, preserve notices and provide corresponding source as the GPL requires.</p>
+ <h2>Your projects</h2>
+ <p>UGN Studios claims no ownership of your models, animations or renders. Simply using the editor doesn’t put your projects under the GPL. Check the licenses for any assets, fonts or scripts you include.</p>
+ <h2>Names and affiliation</h2>
+ <p>UGN Blender is a working name. Blender trademark review is pending. UGN Studios does not claim Blender Foundation endorsement. Branding adds no restrictions to GPL rights.</p>
+ <h2>Wiki and demo</h2>
+ <p>UGN Studios adapted the ${link('https://docs.blender.org/manual/en/latest/','Blender Manual')} by the Blender Documentation Team with new exercises and platform notes. Wiki lesson text is available under ${link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')}. Credit the authors, link the license, identify changes and share adaptations under the same terms. The demo uses ${link('https://github.com/mrdoob/three.js/blob/r128/LICENSE','Three.js under the MIT license')}.</p>
+ <div class="row">${link(docs+'UGN-LICENSING.md','UGN Studios notice →','btn')}${link(docs+'THIRD-PARTY-NOTICES.md','Third-party notices →','btn')}</div>`
 };
 const prefix = 'UGN-Blender-Preview-1-';
 const portable = prefix+'Windows-x64-Portable.zip';
@@ -105,7 +115,7 @@ async function updateDownloads(){
   }
   $('#total').textContent=total.toLocaleString();
   notice.innerHTML=available?'Verify the SHA-256 checksum before installing. '+link(gh+'/releases','Release notes →'):
-    'Windows and Android builds are currently private. Public packages are awaiting licensing review. '+link('#licensing','Licensing details →');
+    'Windows and Android builds are currently private. Public packages are awaiting licensing review. '+link('#licensing','UGN Studios licensing →');
  }catch{
   pending=null;
   if(!notice.isConnected)return;

@@ -10,6 +10,7 @@ python3 ugn/checkout.py android upstream
 git rev-parse HEAD >out/UGN-REVISION.txt
 git -C upstream rev-parse HEAD >>out/UGN-REVISION.txt
 git -C upstream submodule status >>out/UGN-REVISION.txt
+python3 ugn/notices.py upstream upstream/release/android/app/src/main/assets
 bash ugn/android-runtime.sh build
 sha256sum build/ugn-runtime/libc++_shared.so >>out/UGN-REVISION.txt
 cmake -S upstream -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \

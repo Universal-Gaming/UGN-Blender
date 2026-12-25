@@ -11,6 +11,10 @@ apk="$build/gradle/app/build/outputs/apk/release/app-release.apk"
 grep -F "package: name='us.universalgaming.ugnblender'" "$out"/badging.txt
 grep -F "native-code: 'arm64-v8a'" "$out"/badging.txt
 unzip -tq "$apk"
+for notice in UGN-LICENSING.md THIRD-PARTY-NOTICES.md AUTHORS COPYING GPL-license.txt GPL3-license.txt; do
+    unzip -p "$apk" "assets/UGN-Licensing/$notice" > "$build/$notice"
+    test -s "$build/$notice"
+done
 unzip -p "$apk" lib/arm64-v8a/libblender.so >"$build"/check.so
 readelf -h "$build"/check.so | grep -F AArch64
 readelf -d "$build/check.so" | grep -F 'Shared library: [libc++_shared.so]'

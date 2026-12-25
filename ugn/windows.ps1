@@ -12,6 +12,7 @@ try {
         throw 'Unexpected executable metadata'
     }
     Copy-Item THIRD-PARTY-NOTICES.md,upstream/COPYING,upstream/AUTHORS install
+    python -X utf8 ugn/notices.py upstream install
     git rev-parse HEAD > install/UGN-REVISION.txt
     git -C upstream rev-parse HEAD >> install/UGN-REVISION.txt
     git -C upstream submodule status >> install/UGN-REVISION.txt

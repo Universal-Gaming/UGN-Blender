@@ -1,5 +1,7 @@
 # Attribution and distribution
 
+See UGN-LICENSING.md for UGN Studios contributions, user projects and wiki terms.
+
 UGN Blender is an independent modification by UGN Studios of [Blender](https://www.blender.org/). The Blender Foundation and Blender contributors retain their respective rights. No affiliation, sponsorship or endorsement is implied.
 
 Keep upstream COPYING, AUTHORS, SPDX notices and bundled dependency licenses intact. Blender as distributed is GPL version 3 or later. Individual files can have other compatible terms. Original UGN artwork and code here are available under GPL-3.0-or-later. Branding grants no power to restrict GPL rights.
