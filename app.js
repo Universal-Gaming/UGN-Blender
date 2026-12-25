@@ -55,9 +55,9 @@ async function privateDownloads(notice){
  $('#download .title span').textContent='Private owner testing';
  $('#Android .action').innerHTML=file('model/'+prefix+platforms[1][3],arrow+' Download APK','btn primary');
  $('#Android .info').innerHTML='ARM64 · 285 MB '+file('model/UGN-Model-Engine-Android-Test.zip','ZIP fallback')+' '+file('model/SHA256SUMS','SHA-256');
- $('#Windows .action').innerHTML=file('UGN-Blender-Preview-1-'+platforms[0][3],arrow+' Download EXE','btn primary');
- $('#Windows .info').innerHTML='x64 · 230 MB '+link(gh+'/actions/runs/51773389001','Build log →')+' '+file('Windows-SHA256SUMS','SHA-256');
- notice.innerHTML='Windows is the earlier UGN Blender test build. Android updates the existing app. Back up projects first. Sign in with the preview owner account. '+file('model/OWNER-TEST.md','Test instructions')+' · '+file('model/'+prefix+'Android-source.tar.gz','Android source snapshot');
+ $('#Windows .action').innerHTML=file('model/'+prefix+platforms[0][3],arrow+' Download EXE','btn primary');
+ $('#Windows .info').innerHTML='x64 · 230 MB '+link(gh+'/actions/runs/51790585784','Build log →')+' '+file('model/Windows-SHA256SUMS','SHA-256')+' · '+file('model/'+prefix+'Windows-source.tar.gz','Windows source');
+ notice.innerHTML='UGN Model Engine Preview 1 · Internal testing only. Android updates the existing app. Back up projects first. Sign in with the preview owner account. '+file('model/OWNER-TEST.md','Android test instructions')+' · '+file('model/'+prefix+'Android-source.tar.gz','Android source snapshot');
  return true;
 }
 let pending;
