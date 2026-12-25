@@ -15,6 +15,7 @@ jobs:
       - run: python3 ugn/validate.py
       - run: python3 ugn/test_theme.py
       - run: bash -n ugn/android.sh
+      - run: bash -n ugn/android-runtime.sh
       - run: bash -n ugn/check-apk.sh
       - shell: pwsh
         run: |

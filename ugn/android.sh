@@ -10,6 +10,8 @@ python3 ugn/checkout.py android upstream
 git rev-parse HEAD >out/UGN-REVISION.txt
 git -C upstream rev-parse HEAD >>out/UGN-REVISION.txt
 git -C upstream submodule status >>out/UGN-REVISION.txt
+bash ugn/android-runtime.sh build
+sha256sum build/ugn-runtime/libc++_shared.so >>out/UGN-REVISION.txt
 cmake -S upstream -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_INSTALL_PREFIX="$PWD/build/bin" -DANDROID_ABI=arm64-v8a -DANDROID_NDK_ROOT="$ANDROID_HOME/ndk/28.2.13676358" \
   -DTEST_PYTHON_EXE="$(command -v python3)" \

@@ -13,6 +13,11 @@ grep -F "native-code: 'arm64-v8a'" "$out"/badging.txt
 unzip -tq "$apk"
 unzip -p "$apk" lib/arm64-v8a/libblender.so >"$build"/check.so
 readelf -h "$build"/check.so | grep -F AArch64
+readelf -d "$build/check.so" | grep -F 'Shared library: [libc++_shared.so]'
+unzip -p "$apk" lib/arm64-v8a/libc++_shared.so >"$build/check-runtime.so"
+readelf -h "$build/check-runtime.so" | grep -F AArch64
+readelf --dyn-syms --wide "$build/check-runtime.so" |
+  awk '$7 != "UND" && $8 == "_ZNSt6__ndk113__hash_memoryEPKvm" {found=1} END {exit !found}'
 verified="$out/UGN-Blender-Preview-1-Android-arm64.apk"
 cp "$apk" "$verified"
 apk="$verified"

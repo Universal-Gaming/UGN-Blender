@@ -83,8 +83,25 @@ def android_vulkan_headers(root):
             setting + '\n      list(APPEND VULKAN_INCLUDE_DIRS "${CMAKE_SOURCE_DIR}/lib/linux_x64/vulkan/include")')
 
 
+def android_shared_runtime(root):
+    # The pinned ARM64 libraries use a newer libc++ than the r28c compiler.
+    # Select one identical shared runtime for both the linker and APK.
+    anchor = 'add_library(blender SHARED ${SRC})'
+    replace(root / 'source/creator/CMakeLists.txt', anchor, anchor + '''
+  set(ugn_runtime "${CMAKE_BINARY_DIR}/ugn-runtime")
+  if(NOT EXISTS "${ugn_runtime}/libc++_shared.so")
+    message(FATAL_ERROR "Stage the UGN ARM64 runtime before configuring (ugn/android.sh)")
+  endif()
+  target_link_directories(blender BEFORE PRIVATE "${ugn_runtime}")
+  set_property(TARGET blender APPEND PROPERTY LINK_DEPENDS "${ugn_runtime}/libc++_shared.so")''')
+    replace(root / 'build_files/cmake/platform/platform_android_stage.cmake',
+            'set(libcxx_shared "${ndk_toolchain_dir}/sysroot/usr/lib/${ANDROID_ARCH_TRIPLE}/libc++_shared.so")',
+            'set(libcxx_shared "${GRADLE_STAGING_DIR}/../ugn-runtime/libc++_shared.so")')
+
+
 def android(root):
     android_compiler_fixes(root)
+    android_shared_runtime(root)
     android_paint_atomics(root)
     android_vulkan_headers(root)
     app = root / 'release/android/app'

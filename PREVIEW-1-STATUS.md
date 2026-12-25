@@ -21,3 +21,5 @@ The Windows log records Blender 5.3.1 at 6dba84d904e6, a successful edited mesh/
 The Android retry reached GHOST_ContextVK.cc but NDK r28c headers lacked dynamic rendering local read and KHR line rasterization declarations. The preparation step now adds pinned Vulkan 1.4.341 headers. The isolated Vulkan context, Volk and allocator build succeeded. Device support remains unverified.
 
 The Vulkan retry passed GHOST and stopped in paint_image_3d.cc. NDK r28c libc++ lacks std::atomic_ref. The Android preparation step now uses Blender's existing sequentially consistent uint32 load/store helpers for the undo tile mask. The isolated translation unit compiled as AArch64. Test multithreaded texture painting across tile boundaries and undo/redo on device before acceptance.
+
+Android completed the native Release link and install after selecting the ARM64 libc++ shared runtime matching the pinned prebuilt dependencies. The original r28c runtime lacked std::__ndk1::__hash_memory. The installed libblender.so is AArch64 for Android API 29. APK validation and on-device testing are separate gates.
