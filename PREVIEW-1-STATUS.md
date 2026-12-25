@@ -4,7 +4,7 @@
 
 | Target | Evidence | Open gates |
 | --- | --- | --- |
-| Windows x64 | Prepared upstream 5.3.1 locally. [Hosted inventory](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51718591449) found VS 2022 and available disk. [Native job](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51718728153) for 16a53bed stopped at menu patch parsing after dependency checkout. Replaced the patch with edits tested on LF and CRLF on both pinned trees. | Successful build, GPU feature review, smoke tests, signed-off packaging and Windows 10/11 device checks |
+| Windows x64 | Prepared upstream 5.3.1 locally. [Hosted inventory](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51718591449) found VS 2022 and available disk. [First native job](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51718728153) for 16a53bed stopped at menu patch parsing after dependency checkout. Replaced the patch with edits tested on LF and CRLF on both pinned trees. [Retry for ee5a7696](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51719900567) launched. | Successful build, GPU feature review, smoke tests, signed-off packaging and Windows 10/11 device checks |
 | Android ARM64 | Pinned source and both library trees fetched. Release CMake generated 7,803 Ninja steps. AArch64 object code confirmed with file. Gradle release Java compilation, SDK 36 AAPT2 resource compilation and linking succeeded. | Native link, full Gradle stage, signature and device checks |
 | Shared | [Source checks](https://github.com/Universal-Gaming/UGN-Blender/actions/runs/51718728141) passed. C++ factory color test passed against all three headers. | Visual review and real cross-platform project transfer |
 

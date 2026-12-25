@@ -20,3 +20,5 @@ cmake --build build --target gradle_assemble
 The Gradle project alone cannot build the editor. The stage target populates it with libblender.so and assets. Upstream release signing uses the build user's debug keystore for testing. Keep it outside the repository and caches. Use the same protected key to test upgrades. Never distribute this as a production signature. The script validates the signature, application ID and ARM64 ELF and optionally installs to the explicitly selected ANDROID_SERIAL.
 
 For CI provision an isolated ephemeral Linux X64 runner with label ugn-android, 16 CPU threads, 64 GiB RAM and 120 GiB free SSD as a planning budget. Set UGN_ANDROID_ENABLED=true to enable native development pushes and dispatch. Local work used four CPUs and 16 GiB RAM. A hosted six-hour window is unlikely to cover a cold build at the rate observed here.
+
+After a successful incremental gradle_assemble run, use bash ugn/check-apk.sh build out to revalidate and copy the signed result. Preserve the source revision manifest with that output.
