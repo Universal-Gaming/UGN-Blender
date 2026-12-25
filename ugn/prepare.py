@@ -20,6 +20,21 @@ def replace(path, old, new):
     path.write_text(src.replace(old, new), encoding='utf8')
 
 
+def menu(root):
+    path = root / 'scripts/startup/bl_ui/space_topbar.py'
+    source = (HERE.parent / path.relative_to(root)).read_text(encoding='utf8')
+    anchor = '        layout.operator("wm.splash_about")'
+    links = source[source.index(anchor):].split('\n\n', 1)[0]
+    replace(path, anchor, links)
+    replace(path, 'layout.menu("TOPBAR_MT_blender", text=""',
+            'layout.menu("TOPBAR_MT_blender", text="UGN"')
+    replace(path, 'layout.menu("TOPBAR_MT_blender", text="Blender")',
+            'layout.menu("TOPBAR_MT_blender", text="UGN Blender")')
+    replace(path, 'class TOPBAR_MT_blender(Menu):\n    bl_label = "Blender"',
+            'class TOPBAR_MT_blender(Menu):\n    bl_label = "UGN Blender"')
+    replace(path, 'Load Factory Blender Settings', 'Load Factory Settings')
+
+
 def common(root):
     wm = root / 'source/blender/windowmanager/intern'
     splash = wm / 'wm_splash_screen.cc'
@@ -27,7 +42,6 @@ def common(root):
     replace(splash, '0.2f * dialog_width', '0.085f * dialog_width')
     for icon in ('blender', 'blender_logo_large'):
         shutil.copyfile(ART / 'light.svg', root / f'release/datafiles/icons_svg/{icon}.svg')
-    replace(root / 'scripts/startup/bl_ui/space_topbar.py', 'text="UGN")', 'text="UGN", icon=\'BLENDER\')')
     menus = root / 'scripts/startup/bl_operators/wm.py'
     replace(menus, 'label = "Blender Dark"', 'label = "UGN Cosmic"')
     replace(menus, 'text="Support", icon=\'URL\').url = "https://www.blender.org/support/"',
@@ -84,7 +98,7 @@ def prepare(platform, root):
     head = subprocess.check_output(['git','rev-parse','HEAD'], cwd=root, text=True).strip()
     if head != PINS[platform]:
         raise ValueError(f'Unexpected upstream revision {head}')
-    subprocess.run(['git','apply', HERE / 'menu.patch'], cwd=root, check=True)
+    menu(root)
     wm = root / 'source/blender/windowmanager/intern'
     win = wm / 'wm_window.cc'
     replace(win, 'StringRef("Blender")', 'StringRef("UGN Blender")')
